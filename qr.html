@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NOLA table card</title>
+<title>NOLA table cards</title>
 <meta name="robots" content="noindex">
 <style>
 @font-face{font-family:"FrauncesN";src:url(fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900}
@@ -38,6 +38,26 @@ body{margin:0;background:#e6e9f2;color:var(--ink);font:400 16px/1.5 "InstrumentN
 .card p{margin:.06in 0 0;font-size:.11in;line-height:1.35;color:#4a5577}
 .card .cta{display:inline-block;margin-top:.08in;padding:.04in .1in;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:.1in}
 .hint{max-width:900px;margin:0 auto;padding:0 20px 40px;color:#4a5577;font-size:14px}
+/* review stand */
+.stand{position:relative;width:4in;height:6in;border-radius:.18in;background:#fff;color:var(--ink);padding:.34in .32in .28in;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 20px 40px rgba(15,28,69,.2);overflow:hidden}
+.stand::before{content:"";position:absolute;inset:auto 0 0;height:.5in;background:repeating-linear-gradient(0deg,rgba(215,48,28,.45) 0 .09in,transparent .09in .18in),repeating-linear-gradient(90deg,rgba(215,48,28,.45) 0 .09in,transparent .09in .18in),#fff}
+.stand .stars{display:flex;gap:.06in;margin:.06in 0 .12in}
+.stand .stars svg{width:.3in;height:.3in}
+.stand h2{font-size:.46in;font-weight:900;line-height:.9;letter-spacing:-.04em;margin:0}
+.stand .sub{font-size:.14in;line-height:1.35;color:#4a5577;margin:.1in 0 0;max-width:3in}
+.tap{position:relative;margin-top:.24in;width:2.15in;height:2.15in;border-radius:50%;background:var(--table);display:grid;place-items:center}
+.tap .qrw{width:1.3in;background:#fff;border-radius:.12in;padding:.1in}
+.tap::after{content:"";position:absolute;inset:-.1in;border-radius:50%;border:.02in dashed rgba(36,83,196,.5)}
+.stand .how{margin-top:.18in;font-size:.13in;font-weight:700}
+.stand .how small{display:block;font-weight:400;color:#4a5577;font-size:.11in}
+/* bag sticker */
+.sticker2{width:2.5in;height:2.5in;border-radius:50%;background:var(--table);color:#fff;display:grid;place-items:center;text-align:center;box-shadow:0 20px 40px rgba(15,28,69,.2)}
+.sticker2 .in{display:grid;justify-items:center;gap:.05in}
+.sticker2 b{font-size:.24in;font-weight:900;letter-spacing:-.03em;line-height:1}
+.sticker2 .qrw{width:1.05in;background:#fff;border-radius:.1in;padding:.07in}
+.sticker2 small{font-size:.1in;opacity:.9}
+.sheet h3{flex-basis:100%;margin:10px 0 0;font:600 15px/1 "InstrumentN",sans-serif;color:#4a5577;text-align:center}
+@media print{.stand,.sticker2{box-shadow:none;outline:1px dashed #b8bfd4;outline-offset:.06in;break-inside:avoid}.sheet h3{display:none}.pb{break-before:page}}
 @page{size:letter;margin:.4in}
 @media print{
   body{background:#fff}
@@ -49,7 +69,7 @@ body{margin:0;background:#e6e9f2;color:var(--ink);font:400 16px/1.5 "InstrumentN
 </head>
 <body>
 <div class="bar">
-  <div><h1 class="serif">NOLA table card</h1><p>A 4 by 6 inch table card and a business-card-size counter card. Print on card stock, cut on the dashed lines.</p></div>
+  <div><h1 class="serif">NOLA table card</h1><p>Menu table card, counter card, tap-to-review stand and a bag sticker. Print on card stock, cut on the dashed lines.</p></div>
   <button class="print" type="button" onclick="window.print()">Print the cards</button>
 </div>
 <div class="sheet">
@@ -68,6 +88,18 @@ body{margin:0;background:#e6e9f2;color:var(--ink);font:400 16px/1.5 "InstrumentN
     <div><b class="serif">NOLA Cajun Kitchen</b><p>Scan for the full menu, the $5 Happy Bites and the boil builder. Order pickup in a tap.</p><span class="cta">Scan to order</span></div>
   </div>
 </div>
-<p class="hint">The code opens nola-cajun-demo.vercel.app. If NOLA moves the site to its own web address, the code needs to be made again for that address.</p>
+
+<div class="sheet pb">
+  <h3>Review stand and bag sticker</h3>
+  <div class="stand">
+    <div class="stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2b53a" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2b53a" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2b53a" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2b53a" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f2b53a" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></div>
+    <h2 class="serif">How was it?</h2>
+    <p class="sub">Tap your phone on the blue circle or scan the code. Good or bad, a quick Google review helps a small kitchen a lot.</p>
+    <div class="tap"><div class="qrw"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" class="qr" role="img" aria-label="QR code to leave NOLA a review" class="segno"><path class="qrline" stroke="#0f1c45" d="M0 0.5h7m4 0h2m3 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m4 0h2m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h6m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m2 0h1m9 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m3 0h1m3 0h1m3 0h5m-25 1h1m1 0h5m2 0h2m2 0h1m3 0h1m4 0h1m1 0h1m1 0h5m-31 1h2m1 0h1m3 0h1m2 0h1m2 0h1m2 0h5m2 0h2m1 0h2m1 0h4m-33 1h2m3 0h6m1 0h6m3 0h2m3 0h1m1 0h1m1 0h2m-29 1h1m1 0h1m1 0h2m2 0h3m3 0h2m1 0h3m1 0h2m2 0h3m-29 1h1m3 0h1m1 0h1m1 0h1m3 0h3m8 0h1m1 0h3m-29 1h5m3 0h1m2 0h1m2 0h1m1 0h7m2 0h1m3 0h3m-33 1h1m1 0h1m2 0h3m2 0h1m1 0h2m1 0h3m3 0h1m2 0h5m1 0h2m-32 1h2m1 0h3m2 0h1m1 0h1m3 0h2m3 0h5m1 0h2m3 0h1m-31 1h3m3 0h2m3 0h2m2 0h1m1 0h3m2 0h1m1 0h2m1 0h2m3 0h1m-33 1h1m2 0h3m3 0h1m3 0h1m2 0h1m1 0h3m2 0h1m2 0h2m1 0h4m-31 1h1m3 0h1m1 0h1m3 0h4m2 0h1m1 0h3m1 0h2m1 0h2m1 0h2m-31 1h1m1 0h2m2 0h2m1 0h2m8 0h3m2 0h1m1 0h5m-31 1h4m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h2m2 0h4m2 0h2m-30 1h1m4 0h1m2 0h1m1 0h1m1 0h6m1 0h2m1 0h2m1 0h2m2 0h1m2 0h1m-33 1h1m2 0h2m1 0h4m1 0h2m1 0h1m2 0h1m2 0h1m4 0h2m2 0h1m1 0h1m-32 1h1m1 0h2m5 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m2 0h1m2 0h2m-31 1h1m3 0h1m1 0h1m2 0h6m1 0h2m4 0h8m1 0h1m-24 1h2m1 0h1m4 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m3 0h3m2 0h3m5 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h1m1 0h2m1 0h12m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h4m1 0h4m2 0h1m2 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m5 0h1m2 0h6m1 0h1m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h5m2 0h3m3 0h3m2 0h2m-28 1h1m5 0h1m2 0h3m1 0h1m1 0h1m2 0h1m1 0h4m1 0h1m2 0h3m-31 1h7m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h4m3 0h1"/></svg></div></div>
+    <p class="how">Tap or scan<small>NOLA Cajun Kitchen, Shrewsbury</small></p>
+  </div>
+  <div class="sticker2"><div class="in"><b class="serif">How was it?</b><div class="qrw"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" class="qr" role="img" aria-label="QR code to leave NOLA a review" class="segno"><path class="qrline" stroke="#0f1c45" d="M0 0.5h7m5 0h1m3 0h1m1 0h3m2 0h1m2 0h7m-33 1h1m5 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h3m3 0h3m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m1 0h5m2 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h1m1 0h2m2 0h1m4 0h1m4 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m1 0h2m3 0h1m2 0h6m-25 1h1m1 0h5m4 0h3m3 0h1m1 0h1m2 0h1m1 0h1m1 0h5m-28 1h2m2 0h2m1 0h1m2 0h1m2 0h5m2 0h2m1 0h2m1 0h4m-33 1h1m5 0h2m2 0h1m1 0h6m3 0h2m3 0h1m1 0h1m1 0h2m-30 1h3m7 0h2m3 0h2m1 0h3m1 0h2m2 0h3m-31 1h2m2 0h1m1 0h3m1 0h2m2 0h3m8 0h1m1 0h3m-30 1h1m2 0h1m1 0h1m1 0h2m6 0h1m1 0h2m2 0h3m2 0h1m3 0h3m-33 1h1m3 0h3m2 0h4m1 0h4m3 0h1m2 0h5m1 0h2m-32 1h2m2 0h2m2 0h1m2 0h1m2 0h2m5 0h3m1 0h2m3 0h1m-31 1h1m4 0h2m1 0h5m1 0h2m1 0h2m3 0h1m1 0h2m1 0h2m3 0h1m-29 1h1m7 0h1m3 0h1m1 0h3m2 0h1m2 0h2m1 0h4m-31 1h2m1 0h2m1 0h4m2 0h2m2 0h1m1 0h3m1 0h2m1 0h2m1 0h2m-32 1h4m3 0h5m1 0h2m5 0h3m2 0h1m1 0h5m-32 1h1m1 0h1m1 0h3m3 0h2m3 0h1m2 0h2m2 0h4m2 0h2m-30 1h1m1 0h1m1 0h2m1 0h3m1 0h1m1 0h5m5 0h1m1 0h2m2 0h1m2 0h1m-33 1h1m1 0h3m1 0h2m1 0h1m3 0h2m2 0h1m2 0h1m4 0h2m2 0h1m1 0h1m-32 1h1m2 0h1m3 0h5m4 0h1m1 0h4m1 0h1m2 0h1m2 0h2m1 0h1m-33 1h1m3 0h1m1 0h2m8 0h2m4 0h8m-22 1h4m4 0h2m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m-33 1h7m5 0h1m1 0h4m5 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m1 0h1m2 0h7m1 0h2m3 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h6m2 0h1m2 0h1m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m1 0h6m1 0h1m2 0h4m1 0h1m1 0h1m2 0h1m1 0h3m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h4m2 0h4m2 0h2m-28 1h1m5 0h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h3m1 0h1m2 0h3m-31 1h7m1 0h1m2 0h1m2 0h2m1 0h1m4 0h1m1 0h4m3 0h1"/></svg></div><small>Scan to review NOLA</small></div></div>
+</div>
+<p class="hint">To make the review stand tappable, stick a blank NFC sticker (NTAG215, about $10 for a pack of 20 online) behind the blue circle and write the same link to it with the free NFC Tools app: nola-cajun-demo.vercel.app/review. The codes open nola-cajun-demo.vercel.app. If NOLA moves the site to its own web address, the code needs to be made again for that address.</p>
 </body>
 </html>

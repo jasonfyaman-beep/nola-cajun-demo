@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How was NOLA?</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2453c4">
+<link rel="preconnect" href="https://wsrv.nl">
+<style>
+/* The page a review stand, table card or bag sticker opens. Everyone gets the same two choices: a public Google review, or a private note to the kitchen. No rating screen decides who sees which (Google and FTC rules). */
+@font-face{font-family:"FrauncesN";src:url(fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"InstrumentN";src:url(fonts/instrument-sans-latin-wdth-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--table:#2453c4;--hi:#3a68dc;--deep:#1a409f;--ink:#0f1c45;--ink-2:#4a5577;--paper:#fafaf7;--red:#d7301c;--gold:#f2b53a;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--table)}
+body{margin:0;color:#fff;font:400 17px/1.5 "InstrumentN",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(90% 60% at 50% 20%,var(--hi),var(--table) 55%,var(--deep)) fixed;min-height:100svh;-webkit-font-smoothing:antialiased}
+.serif{font-family:"FrauncesN",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+main{width:min(560px,100% - 36px);margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
+.brand{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.brand b{font-family:"FrauncesN",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:21px;letter-spacing:-.02em}
+.brand a{opacity:.85}
+h1{font-weight:900;font-size:clamp(48px,13vw,76px);line-height:.88;letter-spacing:-.04em;margin:34px 0 14px}
+.lede{color:rgba(255,255,255,.88);margin:0 0 26px;max-width:28em}
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:22px;box-shadow:0 30px 60px rgba(4,14,50,.35)}
+.card h2{font-size:15px;font-weight:600;color:var(--ink-2);margin:0 0 14px}
+.dishes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.dish{width:100%;display:grid;justify-items:center;gap:8px;padding:8px 4px 10px;border:2px solid transparent;border-radius:20px;background:#f2f4fa;color:var(--ink);font:600 14px/1.2 "InstrumentN",sans-serif;text-align:center;cursor:pointer;transition:border-color .2s,background-color .2s,transform .3s var(--ease)}
+.dish img{width:72%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;background:#dfe4f2;box-shadow:0 8px 16px rgba(15,28,69,.18)}
+.dish[aria-pressed=true]{border-color:var(--table);background:#e7edff}
+.dish[aria-pressed=true] img{outline:3px solid var(--table);outline-offset:2px}
+.dish:active{transform:scale(.96)}
+.draft{margin-top:18px;padding:14px 16px;border-radius:16px;background:#f2f4fa;color:var(--ink-2);font-size:15px;min-height:52px}
+.draft b{color:var(--ink);font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin-top:16px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 17px/1 "InstrumentN",sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 6px 0 #8f1b0e,0 14px 30px rgba(15,28,69,.25);transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1b0e}
+.btn svg{width:20px;height:20px}
+.how{margin:12px 0 0;font-size:13px;color:var(--ink-2);text-align:center}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.alt{display:block;padding:16px;border-radius:22px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);text-decoration:none}
+.alt b{display:block;font-size:16px;margin-bottom:4px}
+.alt span{font-size:14px;color:rgba(255,255,255,.8)}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,140%);padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .5s var(--ease);white-space:nowrap}
+.toast.on{visibility:visible;transform:translate(-50%,0)}
+footer{margin-top:30px;font-size:13px;color:rgba(255,255,255,.7);text-align:center}
+@media (max-width:380px){.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.btn,.dish,.toast{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><b>NOLA Cajun Kitchen</b><a href="./">Menu</a></div>
+  <h1 class="serif">How was it?</h1>
+  <p class="lede">Thanks for eating with us. A quick Google review, good or bad, is the biggest help a small kitchen can get.</p>
+
+  <section class="card" aria-labelledby="h-had">
+    <h2 id="h-had">Tap what you had (optional, it helps you get started)</h2>
+    <ul class="dishes" id="dishes"></ul>
+    <p class="draft" id="draft" aria-live="polite">Pick a dish or two and we'll start your review with them.</p>
+    <a class="btn" id="go" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg>
+      Write a Google review
+    </a>
+    <p class="how">Your starting line is copied. Paste it in, then say it your way.</p>
+  </section>
+
+  <div class="split">
+    <a class="alt" href="sms:+17742432375"><b>Tell the kitchen</b><span>Something off, or a shout-out for the cook? Text or call (774) 243-2375.</span></a>
+    <a class="alt" id="rewards" href="#" target="_blank" rel="noopener"><b>Join NOLA Rewards</b><span>Earn a point for every dollar when you order pickup online.</span></a>
+  </div>
+
+  <footer>378 Maple Ave #3104, Shrewsbury MA &middot; <a href="./">Back to the menu</a></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const GOOGLE = "https://search.google.com/local/writereview?placeid=ChIJ2ZwIA2QJ5IkR1XqGqiV3bO0";
+const ORDER = "https://order.toasttab.com/online/nola-shrewsbury";
+const A = "restaurants/restaurant-188803000000000000/menu/", B = "menu_service/restaurants/6dd69d93-418d-4657-a543-7b81f3ebad22/MenuItem/";
+const D = [
+  ["gumbo", "Gumbo", A+"images/item-e60c3bac-16a6-47b1-8063-75d964309378.jpg"],
+  ["garlic noodles", "Garlic noodles", B+"2f63b059-24ed-4860-91d1-28de9023bd22.jpg"],
+  ["Cajun alfredo", "Cajun alfredo", A+"items/6/item-100000036860288496_1790551033.jpg"],
+  ["jambalaya", "Jambalaya", A+"images/item-6d9977a8-e3b5-466a-b09b-6a978473c9c9.jpg"],
+  ["a po' boy", "A po' boy", A+"images/item-904bc329-9fd7-4c32-93ad-c7b744a6698b.jpg"],
+  ["a seafood boil", "Seafood boil", A+"images/item-612acef5-3f5a-4d78-89fb-2ca095a1ec3a.jpg"],
+  ["a fried basket", "A basket", A+"images/item-05c37b73-c9a2-4484-a864-3351d16d02eb.jpg"],
+  ["Cajun wings", "Cajun wings", A+"images/item-f628ad56-8a22-43ef-a4a2-511d25c9095d.jpg"],
+  ["beignets", "Beignets", B+"a13b80a6-10dd-4161-b88b-eb58bf17754c.jpg"]
+];
+const img = k => `https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/${k}&w=200&h=200&fit=cover&a=attention&q=78&output=webp&we`;
+const list = document.getElementById("dishes"), draft = document.getElementById("draft"), go = document.getElementById("go"), toast = document.getElementById("toast");
+go.href = GOOGLE; document.getElementById("rewards").href = ORDER;
+list.innerHTML = D.map(([w, n, k], i) => `<li><button class="dish" type="button" aria-pressed="false" data-i="${i}"><img src="${img(k)}" alt="" loading="lazy" width="100" height="100">${n}</button></li>`).join("");
+const picked = [];
+const join = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const line = () => picked.length ? `I had the ${join(picked.map(i => D[i][0]))}.` : "";
+const show = () => { draft.innerHTML = picked.length ? `Your starting line: <b>${line().replace(/</g, "&lt;")}</b> The rest is up to you.` : "Pick a dish or two and we'll start your review with them."; };
+list.addEventListener("click", e => {
+  const b = e.target.closest(".dish"); if (!b) return;
+  const i = +b.dataset.i, at = picked.indexOf(i);
+  if (at > -1) picked.splice(at, 1); else picked.push(i);
+  b.setAttribute("aria-pressed", at < 0); show();
+});
+let t;
+const say = m => { toast.textContent = m; toast.classList.add("on"); clearTimeout(t); t = setTimeout(() => toast.classList.remove("on"), 2600); };
+go.addEventListener("click", () => {
+  const l = line(); if (!l) return;
+  try { const p = navigator.clipboard && navigator.clipboard.writeText(l); p && p.then(() => say("Copied. Paste it into your review."), () => {}); } catch (e) {}
+});
+}
+</script>
+</body>
+</html>

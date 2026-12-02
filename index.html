@@ -60,7 +60,7 @@ button{font:inherit;color:inherit}
 
 /* top bar */
 .top{position:fixed;inset:0 0 auto;z-index:40;background:linear-gradient(rgba(20,52,140,.55),rgba(20,52,140,0));display:flex;align-items:center;gap:20px;height:68px;padding:env(safe-area-inset-top) var(--gut) 0;color:#fff;transition:background-color .35s,color .35s,box-shadow .35s}
-.top.solid{background:rgba(250,250,247,.9);color:var(--ink);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);box-shadow:0 1px 0 var(--line)}
+.top.solid{background:rgba(250,250,247,.97);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .logo{white-space:nowrap;flex:none;font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:22px;letter-spacing:-.02em;line-height:1}
 .logo i{font-style:normal;font-weight:500}
 .nav{display:flex;gap:26px;margin-left:auto;font-weight:500;font-size:15px}
@@ -72,7 +72,7 @@ button{font:inherit;color:inherit}
 /* ---------- hero: the table ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:
   radial-gradient(90% 70% at 50% 45%,var(--table-hi),var(--table) 55%,var(--table-deep));color:#fff;touch-action:pan-y}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;mix-blend-mode:soft-light;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .headline{position:absolute;left:50%;top:50%;transform:translate(-50%,-53%);width:max-content;max-width:calc(100% - 2*var(--gut));text-align:center;z-index:3;pointer-events:none}
 .headline h1{line-height:.82;letter-spacing:-.045em}
 .headline .big{display:block;font-weight:900;font-size:clamp(108px,23vw,360px)}
@@ -81,16 +81,16 @@ button{font:inherit;color:inherit}
 .ln>span{display:inline-block}
 .headline p{margin:clamp(18px,2.4vw,30px) auto 0;max-width:30em;font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:rgba(255,255,255,.88);text-wrap:balance}
 .headline .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px;pointer-events:auto}
-.plate{position:absolute;left:0;top:0;z-index:2;border-radius:50%;cursor:grab;will-change:transform;touch-action:none;user-select:none;-webkit-user-select:none}
+.plate{position:absolute;left:0;top:0;z-index:2;border-radius:50%;cursor:grab;will-change:transform,opacity;contain:layout style;touch-action:none;user-select:none;-webkit-user-select:none}
 .plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 2px 0 rgba(255,255,255,.35) inset}
-.plate::before{content:"";position:absolute;inset:6% -2% -8% 6%;border-radius:50%;background:rgba(6,18,60,.45);filter:blur(18px);z-index:-1;transform:translate(6%,10%)}
+.plate::before{content:"";position:absolute;inset:-6% -10% -16% -2%;border-radius:50%;background:radial-gradient(closest-side,rgba(6,18,60,.5),rgba(6,18,60,.22) 62%,rgba(6,18,60,0));z-index:-1;transform:translate(6%,8%)}
 .plate.drag{cursor:grabbing}
 .plate .tag{position:absolute;left:50%;bottom:-12px;transform:translate(-50%,6px);padding:6px 12px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .25s,transform .35s var(--ease);pointer-events:none;box-shadow:0 6px 18px rgba(10,20,60,.25)}
 .plate:hover .tag{opacity:1;transform:translate(-50%,0)}
 .hint{position:absolute;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;color:rgba(255,255,255,.75);z-index:3;white-space:nowrap}
 
 /* ---------- $5 happy bites on checked paper ---------- */
-.happy{position:relative;background:var(--gingham);padding:clamp(56px,7vw,96px) 0}
+.happy{position:relative;content-visibility:auto;contain-intrinsic-size:auto 600px;background:var(--gingham);padding:clamp(56px,7vw,96px) 0}
 .happy .card{position:relative;background:#fff;border-radius:28px;padding:clamp(26px,4vw,52px);box-shadow:0 30px 60px rgba(120,20,10,.18);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
 .sticker{position:absolute;top:-30px;right:clamp(16px,4vw,48px);width:108px;height:108px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:40px;line-height:.85;transform:rotate(12deg);box-shadow:0 10px 24px rgba(120,60,0,.3)}
 .sticker small{display:block;font:600 12px/1.1 var(--sans);margin-top:4px}
@@ -112,7 +112,7 @@ button{font:inherit;color:inherit}
 .tab{position:relative;z-index:1;flex:none;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;font-weight:600;font-size:15px;color:var(--ink-2);cursor:pointer;transition:color .3s}
 .tab[aria-selected=true]{color:#fff}
 .pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--table);transition:transform .5s var(--ease),width .5s var(--ease)}
-.cat{padding-top:34px}
+.cat{padding-top:34px;content-visibility:auto;contain-intrinsic-size:auto 900px}
 .cat h3{display:flex;align-items:baseline;gap:14px;font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:800;font-size:clamp(28px,3vw,40px);letter-spacing:-.02em;margin-bottom:22px}
 .cat h3 small{font:500 15px/1 var(--sans);color:var(--ink-2);letter-spacing:0}
 .dishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
@@ -160,7 +160,7 @@ button{font:inherit;color:inherit}
 .ghost{background:none;border:0;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
 
 /* ---------- take it home ---------- */
-.home{padding:clamp(80px,10vw,140px) 0}
+.home{content-visibility:auto;contain-intrinsic-size:auto 800px;padding:clamp(80px,10vw,140px) 0}
 .home .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:center}
 .jar{aspect-ratio:4/5;border-radius:28px;overflow:hidden;background:var(--table)}
 .jar img{width:100%;height:100%;object-fit:cover}
@@ -213,17 +213,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 .ticket .pp{text-align:right;color:var(--ink-2);font-size:15px}
 .ticket .btns{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}
 .ticket .note{margin-top:16px;font-size:13px;color:var(--ink-2)}
-/* ---------- the rider: NOLA's own crawfish, on his bike, as the scroll bar ---------- */
-.rider{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom));z-index:34;width:clamp(74px,7vw,104px);pointer-events:none;will-change:transform;transition:bottom .5s var(--ease),opacity .4s}
-.rider canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(10,20,60,.25))}
-.rider.hide{opacity:0}
 /* ---------- food details ---------- */
 .steam{position:absolute;left:0;top:0;z-index:3;width:0;height:0;pointer-events:none}
-.steam i{position:absolute;left:-14px;bottom:0;width:28px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(6px);opacity:0;animation:steam 3.6s ease-in infinite}
+.steam i{position:absolute;left:-16px;bottom:0;width:32px;height:96px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.4),rgba(255,255,255,.12) 55%,rgba(255,255,255,0));opacity:0;will-change:transform,opacity;animation:steam 3.6s ease-in infinite}
+.hero.off .steam i{animation-play-state:paused}
 .steam i:nth-child(2){left:-30px;animation-delay:1.2s}.steam i:nth-child(3){left:4px;animation-delay:2.4s}
 @keyframes steam{0%{opacity:0;transform:translateY(10px) scaleX(.6)}30%{opacity:.85}100%{opacity:0;transform:translateY(-70px) scaleX(1.5) skewX(12deg)}}
 .sugar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 .drop{position:absolute;z-index:3;left:50%;top:0;padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 10px 24px rgba(4,14,50,.35);pointer-events:none}
+.welcome{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:45;width:min(440px,calc(100% - 24px));transform:translate(-50%,160%);background:#fff;color:var(--ink);border-radius:24px;padding:18px 20px;box-shadow:0 24px 60px rgba(10,20,60,.35);transition:transform .6s var(--ease)}
+.welcome.on{transform:translate(-50%,0)}
+.welcome b{display:block;font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.welcome p{margin:0;color:var(--ink-2);font-size:15px}
+.welcome .hot{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:99px;background:var(--gold);color:var(--ink);font-weight:700;font-size:14px}
+.welcome .row{display:flex;gap:16px;align-items:center;margin-top:12px}
+.welcome .x{position:absolute;top:8px;right:8px;width:40px;height:40px;border:0;border-radius:50%;background:#f1f3f8;font-size:20px;cursor:pointer}
 .qrlink{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
 /* reveal */
@@ -404,7 +408,13 @@ body.locked{overflow:hidden}
   <div class="wrap"><span>NOLA Cajun Kitchen, Shrewsbury and West Boylston, MA.</span><span>Concept site by Vivan. Menu, prices and photos from NOLA's own online menu. <a class="qrlink" href="qr.html">Printable table card</a></span></div>
 </footer>
 
-<div class="rider" id="rider" aria-hidden="true"></div>
+<div class="welcome" id="welcome" role="dialog" aria-label="Welcome" hidden>
+  <button class="x" type="button" id="wX" aria-label="Close">&times;</button>
+  <b>Welcome to NOLA</b>
+  <p>Order at the counter, or look through the menu right here while you wait.</p>
+  <span class="hot" id="wHot" hidden>$5 Happy Bites are on today</span>
+  <div class="row"><a class="link" href="#menu" id="wMenu">See the menu</a><a class="link" href="review">Leave a review</a></div>
+</div>
 
 <div class="bar" id="bar"><a class="btn order" href="#">Order pickup</a></div>
 
@@ -451,6 +461,7 @@ const PH = {
 const IMG = (k, w, sq) => `https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/${PH[k]}&w=${w}${sq ? `&h=${w}&fit=cover&a=attention` : ""}&q=78&output=webp&we`;
 const ORIG = k => `https://d2s742iet3d3t1.cloudfront.net/${PH[k]}`;
 const setImg = (img, k, w, sq) => {
+  img.decoding = "async";
   img.src = IMG(k, w, sq);
   img.srcset = `${IMG(k, Math.round(w * .6), sq)} ${Math.round(w * .6)}w, ${IMG(k, w, sq)} ${w}w, ${IMG(k, Math.round(w * 1.5), sq)} ${Math.round(w * 1.5)}w`;
   img.addEventListener("error", () => { img.removeAttribute("srcset"); img.src = ORIG(k); }, {once:true});
@@ -540,7 +551,7 @@ document.querySelectorAll("a.order").forEach(a => { a.href = ORDER; a.target = "
 document.querySelectorAll("img[data-k]").forEach(img => setImg(img, img.dataset.k, +img.dataset.w || 800, false));
 
 /* ---------- $5 bites ---------- */
-document.getElementById("bites").innerHTML = BITES.map(([n, k]) => `<li><img data-b="${k}" alt="" loading="lazy" width="200" height="200">${esc(n)}</li>`).join("");
+document.getElementById("bites").innerHTML = BITES.map(([n, k]) => `<li><img data-b="${k}" alt="" loading="lazy" decoding="async" width="200" height="200">${esc(n)}</li>`).join("");
 document.querySelectorAll("[data-b]").forEach(img => setImg(img, img.dataset.b, 320, true));
 
 /* ---------- menu with sliding tabs (21st.dev style) ---------- */
@@ -549,7 +560,7 @@ const slug = s => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "")
 const flat = [];
 cats.innerHTML = MENU.map(([cat, note, items], ci) => {
   const withPh = items.filter(i => i[3]), noPh = items.filter(i => !i[3]);
-  const cards = withPh.map(it => { flat.push([...it, cat]); return `<li><button class="dish" type="button" data-i="${flat.length - 1}"><span class="ph"><img data-c="${it[3]}" alt="" loading="lazy" width="400" height="400"><span class="add" aria-hidden="true">+</span></span><span class="meta"><b>${esc(it[0])}</b><span class="pr tnum">${esc(money(it[1]))}</span>${it[2] ? `<span class="d">${esc(it[2])}</span>` : ""}</span></button></li>`; }).join("");
+  const cards = withPh.map(it => { flat.push([...it, cat]); return `<li><button class="dish" type="button" data-i="${flat.length - 1}"><span class="ph"><img data-c="${it[3]}" alt="" loading="lazy" decoding="async" width="400" height="400"><span class="add" aria-hidden="true">+</span></span><span class="meta"><b>${esc(it[0])}</b><span class="pr tnum">${esc(money(it[1]))}</span>${it[2] ? `<span class="d">${esc(it[2])}</span>` : ""}</span></button></li>`; }).join("");
   const rows = noPh.map(it => `<li><b>${esc(it[0])}</b><span class="tnum">${esc(money(it[1]))}</span>${it[2] ? `<small>${esc(it[2])}</small>` : ""}</li>`).join("");
   return `<div class="cat" id="m-${slug(cat)}" role="tabpanel" aria-labelledby="t-${slug(cat)}"><h3>${esc(cat)}${note ? `<small>${esc(note)}</small>` : ""}</h3><ul class="dishes">${cards}</ul>${rows ? `<ul class="rows">${rows}</ul>` : ""}</div>`;
 }).join("");
@@ -708,16 +719,31 @@ const tick = () => {
 };
 tick(); setInterval(tick, 30000);
 
+/* ---------- scanned at the table: a short hello ---------- */
+{
+  const from = new URLSearchParams(location.search).get("from");
+  if (from === "table") {
+    const w = document.getElementById("welcome"), close = () => { w.classList.remove("on"); setTimeout(() => w.hidden = true, 600); };
+    if (n0.d === 2 || n0.d === 3) document.getElementById("wHot").hidden = false;
+    w.hidden = false; setTimeout(() => w.classList.add("on"), 1200);
+    document.getElementById("wX").onclick = close; document.getElementById("wMenu").onclick = close;
+  }
+}
+
 /* ---------- reveal, top bar, phone bar ---------- */
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".up").forEach(el => io.observe(el));
 const top = document.getElementById("top"), bar = document.getElementById("bar"), hero = document.getElementById("hero");
+let heroH = hero.offsetHeight, docH = document.documentElement.scrollHeight, vh = innerHeight, ticking = false, wasSolid = null, wasBar = null;
+const measure = () => { heroH = hero.offsetHeight; docH = document.documentElement.scrollHeight; vh = innerHeight; };
+addEventListener("resize", measure); addEventListener("load", measure); setInterval(measure, 2000);
 const onScroll = () => {
-  const past = scrollY > hero.offsetHeight - 70;
-  top.classList.toggle("solid", past);
-  bar.classList.toggle("show", scrollY > hero.offsetHeight * .8 && scrollY + innerHeight < document.documentElement.scrollHeight - 300);
+  ticking = false;
+  const y = scrollY, solid = y > heroH - 70, showBar = y > heroH * .8 && y + vh < docH - 300;
+  if (solid !== wasSolid) { top.classList.toggle("solid", solid); wasSolid = solid; }
+  if (showBar !== wasBar) { bar.classList.toggle("show", showBar); wasBar = showBar; }
 };
-addEventListener("scroll", onScroll, {passive:true}); onScroll();
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true}); onScroll();
 }
 </script>
 
@@ -786,6 +812,7 @@ let run = true, sy = 0;
 function frame(now){
   if (!run) return;
   sy = Math.min(1, scrollY / H);
+  if (sy >= 1) { next(); return; }
   plates.forEach((p, i) => {
     const base = layout[i]; if (!base) return;
     if (!p.drag) {
@@ -807,7 +834,7 @@ function frame(now){
   next();
 }
 const next = () => document.hidden ? setTimeout(() => frame(performance.now()), 200) : requestAnimationFrame(frame);
-new IntersectionObserver(es => es.forEach(e => { const was = run; run = e.isIntersecting; if (run && !was) next(); })).observe(hero);
+new IntersectionObserver(es => es.forEach(e => { const was = run; run = e.isIntersecting; hero.classList.toggle("off", !run); if (run && !was) next(); })).observe(hero);
 next();
 
 /* opening: the headline cuts up into place while the plates are dealt onto the table */
@@ -819,47 +846,6 @@ if (!still && window.gsap) {
   plates.forEach((p, i) => tl.to(p, {intro:1, duration:1.3, ease:"expo.out"}, .1 + i * .07));
   tl.to(rest, {opacity:1, y:0, duration:.9, ease:"expo.out", stagger:.08}, .55);
 }
-}
-</script>
-<script>
-/* ---------- NOLA's crawfish on his motorcycle (their own logo, cut out of its oval) rides the scroll ---------- */
-{
-const rider = document.getElementById("rider"), bar = document.getElementById("bar");
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const LOGO = "restaurant_service/restaurants/6dd69d93-418d-4657-a543-7b81f3ebad22/Restaurant/af2c94a1-544d-484e-b056-6b18d923cb11.png";
-const img = new Image(); img.crossOrigin = "anonymous";
-img.src = `https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/${LOGO}&w=360&output=png`;
-img.onload = () => {
-  const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement("canvas"); c.width = W; c.height = H;
-  const x = c.getContext("2d"); x.drawImage(img, 0, 0);
-  try {
-    const id = x.getImageData(0, 0, W, H), d = id.data;
-    for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
-      const k = (y * W + X) * 4, e = ((X - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2;
-      if (e > .86) { d[k + 3] = 0; continue; }                         /* drop the oval and its outline */
-      const r = d[k], g = d[k + 1], b = d[k + 2], s = Math.max(r, g, b) - Math.min(r, g, b), l = (r + g + b) / 3;
-      if (s < 38 && l > 150) d[k + 3] = Math.round(d[k + 3] * Math.max(0, Math.min(1, (215 - l) / 65)) * .55);   /* paper goes clear */
-    }
-    x.putImageData(id, 0, 0); rider.append(c);
-  } catch (e) { rider.remove(); }
-};
-let last = scrollY, dir = 1, vel = 0, tilt = 0, shown = false;
-const loop = t => {
-  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, scrollY / max);
-  const dy = scrollY - last; last = scrollY;
-  if (Math.abs(dy) > .5) dir = dy > 0 ? 1 : -1;
-  vel += (dy - vel) * .15;
-  const end = p > .985, want = reduce ? 0 : end ? 18 + Math.sin(t / 160) * 3 : Math.min(16, Math.abs(vel) * .45);
-  tilt += (want - tilt) * .12;
-  const w = rider.offsetWidth, m = 12, xPos = m + p * (innerWidth - w - 2 * m), bob = reduce ? 0 : Math.sin(t / 90) * Math.min(1.5, Math.abs(vel) * .1);
-  rider.style.transform = `translate3d(${xPos}px,${bob}px,0) scaleX(${-dir}) rotate(${tilt}deg)`;   /* the logo faces left, so flip to ride right */
-  rider.style.transformOrigin = "60% 85%";
-  const onBar = bar.classList.contains("show") && getComputedStyle(bar).display !== "none";
-  rider.style.bottom = onBar ? `calc(${bar.offsetHeight + 12}px + env(safe-area-inset-bottom))` : "";
-  const s = scrollY > 40; if (s !== shown) { shown = s; rider.classList.toggle("hide", !s); }
-  requestAnimationFrame(loop);
-};
-rider.classList.add("hide"); requestAnimationFrame(loop);
 }
 </script>
 </body>
