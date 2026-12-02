@@ -14,7 +14,12 @@
   "redirects": [
     {
       "source": "/big-apple",
-      "destination": "/big-apple/",
+      "destination": "https://big-apple-demo.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/big-apple/:path*",
+      "destination": "https://big-apple-demo.vercel.app/:path*",
       "permanent": false
     }
   ]
