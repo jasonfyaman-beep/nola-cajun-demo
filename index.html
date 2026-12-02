@@ -187,6 +187,45 @@ button{font:inherit;color:inherit}
 footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:13px;padding:22px 0 calc(22px + env(safe-area-inset-bottom));position:relative;border-top:1px solid rgba(255,255,255,.1)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
 
+/* ---------- feeding a crowd: a kitchen ticket ---------- */
+.crowd{padding:clamp(70px,9vw,130px) 0;background:#eef1f8}
+.crowd .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,90px);align-items:start}
+.ask{margin-top:34px;display:grid;gap:22px}
+.ask label{display:block;font-weight:600;margin-bottom:10px}
+.count{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:6px;width:max-content;box-shadow:0 10px 30px rgba(15,28,69,.1)}
+.count button{width:52px;height:52px;border:0;border-radius:50%;background:var(--table);color:#fff;font-size:26px;cursor:pointer}
+.count button:disabled{background:#c7cde0;cursor:default}
+.count output{min-width:120px;text-align:center;font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:34px;letter-spacing:-.02em}
+.count output small{font:500 15px/1 var(--sans);letter-spacing:0;color:var(--ink-2)}
+.seg{display:inline-flex;background:#fff;border-radius:999px;padding:5px;box-shadow:0 10px 30px rgba(15,28,69,.1)}
+.seg button{min-height:44px;padding:0 18px;border:0;border-radius:999px;background:none;font-weight:600;color:var(--ink-2);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ticket{position:relative;background:#fff;padding:30px clamp(22px,3vw,36px) 34px;box-shadow:0 30px 60px rgba(15,28,69,.16);font-variant-numeric:tabular-nums;transform:rotate(1.2deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px 0,transparent 7px,#fff 7.5px) 0 0/16px 12px repeat-x}
+.ticket::before{top:-11px;transform:scaleY(-1)}.ticket::after{bottom:-11px}
+.ticket .hd{display:flex;justify-content:space-between;gap:12px;border-bottom:2px dashed var(--line);padding-bottom:14px;margin-bottom:8px;font-size:14px;color:var(--ink-2)}
+.ticket .hd b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:24px;color:var(--ink);letter-spacing:-.01em}
+.ticket li{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ticket li .q{font-weight:700;color:var(--table)}
+.ticket li small{display:block;color:var(--ink-2);font-size:13px}
+.ticket .sum{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.ticket .sum b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:44px;letter-spacing:-.03em}
+.ticket .pp{text-align:right;color:var(--ink-2);font-size:15px}
+.ticket .btns{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}
+.ticket .note{margin-top:16px;font-size:13px;color:var(--ink-2)}
+/* ---------- the rider: NOLA's own crawfish, on his bike, as the scroll bar ---------- */
+.rider{position:fixed;left:0;bottom:calc(8px + env(safe-area-inset-bottom));z-index:34;width:clamp(74px,7vw,104px);pointer-events:none;will-change:transform;transition:bottom .5s var(--ease),opacity .4s}
+.rider canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(10,20,60,.25))}
+.rider.hide{opacity:0}
+/* ---------- food details ---------- */
+.steam{position:absolute;left:0;top:0;z-index:3;width:0;height:0;pointer-events:none}
+.steam i{position:absolute;left:-14px;bottom:0;width:28px;height:90px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(6px);opacity:0;animation:steam 3.6s ease-in infinite}
+.steam i:nth-child(2){left:-30px;animation-delay:1.2s}.steam i:nth-child(3){left:4px;animation-delay:2.4s}
+@keyframes steam{0%{opacity:0;transform:translateY(10px) scaleX(.6)}30%{opacity:.85}100%{opacity:0;transform:translateY(-70px) scaleX(1.5) skewX(12deg)}}
+.sugar{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.drop{position:absolute;z-index:3;left:50%;top:0;padding:8px 14px;border-radius:999px;background:#fff;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap;box-shadow:0 10px 24px rgba(4,14,50,.35);pointer-events:none}
+.qrlink{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
 /* reveal */
 .up{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform 1s var(--ease)}
 .up.in{opacity:1;transform:none}
@@ -210,6 +249,7 @@ body.locked{overflow:hidden}
 .bar.show{transform:none}
 
 @media (max-width:960px){
+  .crowd .grid{grid-template-columns:minmax(0,1fr)}
   .nav{display:none}.status{margin-left:auto}
   .happy .card,.boil .grid,.home .grid{grid-template-columns:minmax(0,1fr)}
   .kitchens{grid-template-columns:minmax(0,1fr)}
@@ -233,10 +273,13 @@ body.locked{overflow:hidden}
   .picker .ea{display:none}
   .bar{display:block}
   .hint{display:none}
+  .crowd .grid{grid-template-columns:minmax(0,1fr)}
+  .ticket{transform:none}
 }
 @media (prefers-reduced-motion:reduce){
   .up{opacity:1;transform:none;transition:none}
   .sticker:hover{animation:none}
+  .steam{display:none}
   .pill,.dish img,.btn{transition:none}
 }
 </style>
@@ -246,7 +289,7 @@ body.locked{overflow:hidden}
 
 <header class="top" id="top">
   <a class="logo" href="#" aria-label="NOLA Cajun Kitchen, top of page">NOLA <i>Cajun Kitchen</i></a>
-  <nav class="nav" aria-label="Sections"><a href="#menu">Menu</a><a href="#boil">Build a boil</a><a href="#visit">Visit</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#menu">Menu</a><a href="#crowd">Feed a crowd</a><a href="#boil">Build a boil</a><a href="#visit">Visit</a></nav>
   <span class="status" aria-live="polite"><i class="dot" id="dot"></i><span id="statusText">Shrewsbury</span></span>
   <a class="btn sm order" href="#">Order pickup</a>
 </header>
@@ -284,12 +327,35 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+<section class="crowd" id="crowd" aria-labelledby="h-crowd">
+  <div class="wrap grid">
+    <div>
+      <h2 class="sec-title serif up" id="h-crowd">Feeding a crowd?</h2>
+      <p class="sec-lede up">Tell it how many people. It lays out a spread from the real menu, with what it costs and what that comes to per person.</p>
+      <div class="ask up">
+        <div><label id="l-people">How many people</label>
+          <div class="count" role="group" aria-labelledby="l-people"><button type="button" id="pMinus" aria-label="Fewer people">&minus;</button><output id="people" aria-live="polite">8 <small>people</small></output><button type="button" id="pPlus" aria-label="More people">+</button></div></div>
+        <div><label id="l-sea">Seafood?</label>
+          <div class="seg" role="group" aria-labelledby="l-sea"><button type="button" aria-pressed="true" data-sea="1">Bring the boil</button><button type="button" aria-pressed="false" data-sea="0">No seafood</button></div></div>
+      </div>
+    </div>
+    <div class="ticket up" aria-live="polite">
+      <div class="hd"><b>Your spread</b><span id="tFor">For 8</span></div>
+      <ul id="spread"></ul>
+      <div class="sum"><span>Total, before tax</span><b id="tTotal">$0</b></div>
+      <p class="pp" id="tPer"></p>
+      <div class="btns"><a class="btn order" href="#">Order on Toast</a><a class="link" href="tel:+17742432375">Call ahead: (774) 243-2375</a></div>
+      <p class="note">A starting point built from NOLA's menu. For a big order, call the kitchen first so it's ready when you are.</p>
+    </div>
+  </div>
+</section>
+
 <section class="boil" id="boil" aria-labelledby="h-boil">
   <div class="wrap grid">
     <div>
       <h2 class="sec-title serif up" id="h-boil">Build a boil</h2>
       <p class="sec-lede up">Pick your seafood by the pound and your sides. Everything gets poached in NOLA's spice blend, then tossed in the Secret Sauce.</p>
-      <div class="bigplate up"><img data-k="sampler" data-w="900" alt="A seafood boil: shrimp, mussels and snow crab tossed in a red Cajun sauce"><div class="total" aria-live="polite"><small>Your boil</small><b class="tnum" id="total">$0</b><small id="totalNote">before tax</small></div></div>
+      <div class="bigplate up" id="bigplate"><img data-k="sampler" data-w="900" alt="A seafood boil: shrimp, mussels and snow crab tossed in a red Cajun sauce"><div class="total" aria-live="polite"><small>Your boil</small><b class="tnum" id="total">$0</b><small id="totalNote">before tax</small></div></div>
     </div>
     <div class="picker up">
       <h3>Seafood, by the pound</h3><ul id="seafood"></ul>
@@ -334,8 +400,10 @@ body.locked{overflow:hidden}
 </section>
 
 <footer>
-  <div class="wrap"><span>NOLA Cajun Kitchen, Shrewsbury and West Boylston, MA.</span><span>Concept site by Vivan. Menu, prices and photos from NOLA's own online menu.</span></div>
+  <div class="wrap"><span>NOLA Cajun Kitchen, Shrewsbury and West Boylston, MA.</span><span>Concept site by Vivan. Menu, prices and photos from NOLA's own online menu. <a class="qrlink" href="qr.html">Printable table card</a></span></div>
 </footer>
+
+<div class="rider" id="rider" aria-hidden="true"></div>
 
 <div class="bar" id="bar"><a class="btn order" href="#">Order pickup</a></div>
 
@@ -507,6 +575,24 @@ document.fonts && document.fonts.ready.then(() => movePill(tabs.querySelector('[
 const catIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !jumping) select(document.getElementById("t-" + e.target.id.slice(2)), true); }), {rootMargin:"-45% 0px -50% 0px"});
 document.querySelectorAll(".cat").forEach(c => catIO.observe(c));
 
+/* powdered sugar falls on the beignets */
+function sugar(host, count){
+  if (reduce) return;
+  let c = host.querySelector("canvas.sugar");
+  if (!c) { c = document.createElement("canvas"); c.className = "sugar"; host.append(c); }
+  if (c.dataset.on) return; c.dataset.on = 1;
+  const w = c.width = host.clientWidth * Math.min(2, devicePixelRatio || 1), h = c.height = host.clientHeight * Math.min(2, devicePixelRatio || 1), x = c.getContext("2d");
+  const ps = Array.from({length:count}, () => ({x:Math.random() * w, y:-Math.random() * h * .6, r:(1 + Math.random() * 2.4) * w / 400, vy:(1.2 + Math.random() * 1.8) * h / 400, vx:(Math.random() - .5) * w / 900, a:.6 + Math.random() * .4}));
+  const t0 = performance.now();
+  const step = t => {
+    const age = (t - t0) / 1000; x.clearRect(0, 0, w, h);
+    ps.forEach(p => { p.y += p.vy; p.x += p.vx + Math.sin((p.y + p.x) / 40) * .3; x.globalAlpha = p.a * Math.max(0, 1 - Math.max(0, age - 1.6) / .8); x.fillStyle = "#fff"; x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7); x.fill(); });
+    if (age < 2.4) requestAnimationFrame(step); else { x.clearRect(0, 0, w, h); delete c.dataset.on; }
+  };
+  requestAnimationFrame(step);
+}
+document.querySelectorAll('.dish').forEach(b => { if (flat[+b.dataset.i][3] === "beignets") { const ph = b.querySelector(".ph"); b.addEventListener("pointerenter", () => sugar(ph, 90)); } });
+
 /* dish sheet */
 const sheet = document.getElementById("sheet"), sImg = document.getElementById("sheetImg");
 let lastFocus = null;
@@ -516,7 +602,8 @@ cats.addEventListener("click", e => {
   sImg.removeAttribute("srcset"); sImg.src = IMG(k, 900, false); sImg.alt = n;
   document.getElementById("sheetName").textContent = n; document.getElementById("sheetPrice").textContent = money(p);
   document.getElementById("sheetDesc").textContent = d; document.getElementById("sheetCat").textContent = cat;
-  sheet.classList.add("open"); document.body.classList.add("locked"); document.getElementById("sheetX").focus({preventScroll:true});
+  sheet.classList.add("open"); document.body.classList.add("locked");
+  const box = sImg.parentElement; box.style.position = "relative"; if (k === "beignets") setTimeout(() => sugar(box, 160), 350); document.getElementById("sheetX").focus({preventScroll:true});
 });
 const closeSheet = () => { sheet.classList.remove("open"); document.body.classList.remove("locked"); lastFocus && lastFocus.focus({preventScroll:true}); };
 document.getElementById("sheetX").onclick = closeSheet;
@@ -547,11 +634,61 @@ const render = () => {
 };
 document.querySelector(".picker").addEventListener("click", e => {
   const b = e.target.closest("button[data-q]"); if (!b) return;
-  const k = b.dataset.q; qty[k] = Math.max(0, Math.min(10, (qty[k] || 0) + parseFloat(b.dataset.d))); render();
+  const k = b.dataset.q, d = parseFloat(b.dataset.d), before = qty[k] || 0;
+  qty[k] = Math.max(0, Math.min(10, before + d)); render();
+  if (d > 0 && qty[k] > before) dropOnPlate(all[k], d);
 });
+/* a little label drops onto the plate and the plate takes the weight */
+const plate = document.getElementById("bigplate");
+function dropOnPlate(r, d){
+  if (reduce || !window.gsap) return;
+  const pr = plate.getBoundingClientRect(); if (pr.bottom < 0 || pr.top > innerHeight) return;
+  const el = document.createElement("span"); el.className = "drop";
+  el.textContent = `+ ${r[2] === "lb" ? (d === .5 ? "½ lb " : d + " lb ") : ""}${r[0].toLowerCase()}`;
+  plate.append(el);
+  const x = (Math.random() - .5) * pr.width * .4;
+  gsap.fromTo(el, {xPercent:-50, x, y:-120, rotate:(Math.random() - .5) * 30, opacity:0}, {y:pr.height * (.3 + Math.random() * .25), rotate:(Math.random() - .5) * 12, opacity:1, duration:.7, ease:"bounce.out"});
+  gsap.to(el, {opacity:0, scale:.8, duration:.4, delay:1.3, onComplete:() => el.remove()});
+  gsap.fromTo(plate, {scale:1}, {keyframes:[{scale:.97, duration:.12, delay:.45}, {scale:1, duration:.5, ease:"elastic.out(1,.4)"}]});
+}
 document.getElementById("reset").onclick = () => { for (const k in qty) qty[k] = 0; render(); };
 /* start with something on the table: a pound of head-on shrimp, half a pound of snow crab, corn and potatoes */
 Object.assign(qty, {s0:1, s2:.5, d0:1, d1:1}); render();
+
+/* ---------- feeding a crowd ---------- */
+{
+  let n = 8, sea = true;
+  const pick = (list, i) => list[i % list.length];
+  const SEA_MAINS = [["Fried shrimp po' boy", 15], ["Smoked brisket po' boy", 15], ["Fried catfish po' boy", 14], ["Chicken tender po' boy", 14]];
+  const LAND_MAINS = [["Beef brisket dinner", 20], ["Country fried chicken dinner", 19], ["Chicken tender basket", 18], ["Smoked brisket po' boy", 15]];
+  const APPS = [["Boudin balls (4)", 11], ["Cajun wings", 11], ["Hush puppies", 7], ["Fried pickles", 7]];
+  const build = () => {
+    const out = new Map(), add = (name, price, q, note) => { const o = out.get(name) || {price, q:0, note}; o.q += q; out.set(name, o); };
+    let left = n;
+    if (sea) { const boils = Math.max(n >= 4 ? 1 : 0, Math.round(n / 8)); if (boils) { add("Family seafood boil", 130, boils, "Mussels, shrimp, snow crab, 2 lobster tails. Serves 4 each."); left = Math.max(0, n - boils * 4); } }
+    const mains = sea ? SEA_MAINS : LAND_MAINS;
+    for (let i = 0; i < left; i++) { const [m, p] = pick(mains, i); add(m, p, 1, ""); }
+    for (let i = 0; i < Math.ceil(n / 3); i++) { const [a, p] = pick(APPS, i); add(a, p, 1, "To share"); }
+    add("Red beans & rice, quart", 18, Math.max(1, Math.round(n / 8)), "To share");
+    add("Beignets", 8, Math.ceil(n / 3), "For after");
+    return [...out];
+  };
+  const spread = document.getElementById("spread"), tT = document.getElementById("tTotal"), tP = document.getElementById("tPer"), tF = document.getElementById("tFor");
+  const out = document.getElementById("people"), minus = document.getElementById("pMinus"), plus = document.getElementById("pPlus");
+  const draw = () => {
+    const items = build(); let total = 0;
+    spread.innerHTML = items.map(([name, o]) => { total += o.q * o.price; return `<li><span class="q">${o.q}&times;</span><span>${esc(name)}${o.note ? `<small>${esc(o.note)}</small>` : ""}</span><span>$${(o.q * o.price).toFixed(0)}</span></li>`; }).join("");
+    tT.textContent = "$" + total.toFixed(0); tP.textContent = `About $${(total / n).toFixed(2)} a person`;
+    out.innerHTML = `${n} <small>people</small>`; tF.textContent = `For ${n}`;
+    minus.disabled = n <= 2; plus.disabled = n >= 40;
+    if (!reduce && window.gsap) gsap.fromTo(spread.children, {x:-8, opacity:0}, {x:0, opacity:1, duration:.4, stagger:.03, ease:"power2.out"});
+  };
+  minus.onclick = () => { n = Math.max(2, n - 1); draw(); };
+  plus.onclick = () => { n = Math.min(40, n + 1); draw(); };
+  document.querySelectorAll("[data-sea]").forEach(b => b.onclick = () => { sea = b.dataset.sea === "1"; document.querySelectorAll("[data-sea]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  draw();
+  document.querySelectorAll("#crowd a.order").forEach(a => { a.href = ORDER; a.target = "_blank"; a.rel = "noopener"; });
+}
 
 /* ---------- take it home ---------- */
 document.getElementById("retail").innerHTML = RETAIL.map(([n, p]) => `<li>${esc(n)}<span class="tnum">${money(p)}</span></li>`).join("");
@@ -589,14 +726,14 @@ addEventListener("scroll", onScroll, {passive:true}); onScroll();
 const A = "restaurants/restaurant-188803000000000000/menu/", B = "menu_service/restaurants/6dd69d93-418d-4657-a543-7b81f3ebad22/MenuItem/";
 const P = [
   ["NOLA garlic noodles", B+"2f63b059-24ed-4860-91d1-28de9023bd22.jpg"],
-  ["NOLA gumbo", A+"images/item-e60c3bac-16a6-47b1-8063-75d964309378.jpg"],
+  ["NOLA gumbo", A+"images/item-e60c3bac-16a6-47b1-8063-75d964309378.jpg", 1],
   ["Cajun alfredo", A+"items/6/item-100000036860288496_1790551033.jpg"],
-  ["Red beans & rice", A+"images/item-4efb1e72-10c8-4f38-81ef-4e6dab79daf4.jpg"],
+  ["Red beans & rice", A+"images/item-4efb1e72-10c8-4f38-81ef-4e6dab79daf4.jpg", 1],
   ["Cajun shrimp dinner", B+"bc01cf75-ceef-4a04-b768-c3f00dafc1c6.jpg"],
-  ["Étouffée", B+"35ce841d-87e9-4983-9d01-8a8a1be02949.jpg"],
+  ["Étouffée", B+"35ce841d-87e9-4983-9d01-8a8a1be02949.jpg", 1],
   ["Jambalaya", A+"images/item-6d9977a8-e3b5-466a-b09b-6a978473c9c9.jpg"],
   ["Beef brisket dinner", B+"c049ca27-9e96-42b8-ab7c-091b84adda21.jpg"],
-  ["Chicken & sausage gumbo", B+"3daa756e-846d-4943-bf7f-333557a7d1d4.jpg"]
+  ["Chicken & sausage gumbo", B+"3daa756e-846d-4943-bf7f-333557a7d1d4.jpg", 1]
 ];
 /* where each plate rests, as fractions of the table, and its size relative to the table's short side */
 const DESK = [[.1,.3,.28],[.89,.27,.26],[.07,.8,.27],[.92,.82,.3],[.29,.17,.16],[.73,.15,.15],[.26,.93,.17],[.72,.96,.18],[.53,.06,.12]];
@@ -605,13 +742,15 @@ const hero = document.getElementById("hero"), wrap = document.getElementById("pl
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const still = reduce || document.hidden;   /* opened in a background tab: skip the opening */
 let W = 0, H = 0, layout = [];
-const plates = P.map(([n, k], i) => {
+const plates = P.map(([n, k, hot], i) => {
   const el = document.createElement("div"); el.className = "plate";
   const img = new Image(); img.alt = ""; img.decoding = "async";
   img.src = `https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/${k}&w=520&h=520&fit=cover&a=attention&q=80&output=webp&we`;
   img.onerror = () => { img.src = `https://d2s742iet3d3t1.cloudfront.net/${k}`; };
   el.append(img); el.insertAdjacentHTML("beforeend", `<span class="tag">${n}</span>`); wrap.append(el);
-  return {el, x:0, y:0, vx:0, vy:0, ox:0, oy:0, r:(i % 2 ? 1 : -1) * (8 + i * 7), vr:0, size:0, intro:still ? 1 : 0, drag:false, d:.6 + (i % 3) * .2};
+  let steam = null;
+  if (hot && !reduce) { steam = document.createElement("div"); steam.className = "steam"; steam.innerHTML = "<i></i><i></i><i></i>"; wrap.append(steam); }
+  return {el, steam, x:0, y:0, vx:0, vy:0, ox:0, oy:0, r:(i % 2 ? 1 : -1) * (8 + i * 7), vr:0, size:0, intro:still ? 1 : 0, drag:false, d:.6 + (i % 3) * .2};
 });
 function place(){
   W = hero.clientWidth; H = hero.clientHeight;
@@ -662,6 +801,7 @@ function frame(now){
     const x = base.x + p.ox + px + cx * (out - 1) + ix, y = base.y + p.oy + py + cy * (out - 1) + iy;
     p.el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${p.r + (1 - p.intro) * 140}deg) scale(${.7 + .3 * p.intro})`;
     p.el.style.opacity = p.intro;
+    if (p.steam) { p.steam.style.display = p.el.style.display; p.steam.style.transform = `translate3d(${x + p.size / 2}px,${y + p.size * .45}px,0)`; p.steam.style.opacity = p.intro * (1 - sy); }
   });
   next();
 }
@@ -678,6 +818,47 @@ if (!still && window.gsap) {
   plates.forEach((p, i) => tl.to(p, {intro:1, duration:1.3, ease:"expo.out"}, .1 + i * .07));
   tl.to(rest, {opacity:1, y:0, duration:.9, ease:"expo.out", stagger:.08}, .55);
 }
+}
+</script>
+<script>
+/* ---------- NOLA's crawfish on his motorcycle (their own logo, cut out of its oval) rides the scroll ---------- */
+{
+const rider = document.getElementById("rider"), bar = document.getElementById("bar");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const LOGO = "restaurant_service/restaurants/6dd69d93-418d-4657-a543-7b81f3ebad22/Restaurant/af2c94a1-544d-484e-b056-6b18d923cb11.png";
+const img = new Image(); img.crossOrigin = "anonymous";
+img.src = `https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/${LOGO}&w=360&output=png`;
+img.onload = () => {
+  const W = img.naturalWidth, H = img.naturalHeight, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+  try {
+    const id = x.getImageData(0, 0, W, H), d = id.data;
+    for (let y = 0; y < H; y++) for (let X = 0; X < W; X++) {
+      const k = (y * W + X) * 4, e = ((X - W / 2) / (W / 2)) ** 2 + ((y - H / 2) / (H / 2)) ** 2;
+      if (e > .86) { d[k + 3] = 0; continue; }                         /* drop the oval and its outline */
+      const r = d[k], g = d[k + 1], b = d[k + 2], s = Math.max(r, g, b) - Math.min(r, g, b), l = (r + g + b) / 3;
+      if (s < 38 && l > 150) d[k + 3] = Math.round(d[k + 3] * Math.max(0, Math.min(1, (215 - l) / 65)) * .55);   /* paper goes clear */
+    }
+    x.putImageData(id, 0, 0); rider.append(c);
+  } catch (e) { rider.remove(); }
+};
+let last = scrollY, dir = 1, vel = 0, tilt = 0, shown = false;
+const loop = t => {
+  const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, scrollY / max);
+  const dy = scrollY - last; last = scrollY;
+  if (Math.abs(dy) > .5) dir = dy > 0 ? 1 : -1;
+  vel += (dy - vel) * .15;
+  const end = p > .985, want = reduce ? 0 : end ? 18 + Math.sin(t / 160) * 3 : Math.min(16, Math.abs(vel) * .45);
+  tilt += (want - tilt) * .12;
+  const w = rider.offsetWidth, m = 12, xPos = m + p * (innerWidth - w - 2 * m), bob = reduce ? 0 : Math.sin(t / 90) * Math.min(1.5, Math.abs(vel) * .1);
+  rider.style.transform = `translate3d(${xPos}px,${bob}px,0) scaleX(${-dir}) rotate(${tilt}deg)`;   /* the logo faces left, so flip to ride right */
+  rider.style.transformOrigin = "60% 85%";
+  const onBar = bar.classList.contains("show") && getComputedStyle(bar).display !== "none";
+  rider.style.bottom = onBar ? `calc(${bar.offsetHeight + 12}px + env(safe-area-inset-bottom))` : "";
+  const s = scrollY > 40; if (s !== shown) { shown = s; rider.classList.toggle("hide", !s); }
+  requestAnimationFrame(loop);
+};
+rider.classList.add("hide"); requestAnimationFrame(loop);
 }
 </script>
 </body>

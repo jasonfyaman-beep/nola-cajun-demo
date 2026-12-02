@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOLA table card</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:"FrauncesN";src:url(fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900}
+@font-face{font-family:"InstrumentN";src:url(fonts/instrument-sans-latin-wdth-normal.woff2) format("woff2");font-weight:400 700}
+:root{--table:#2453c4;--deep:#1a409f;--ink:#0f1c45;--red:#d7301c;--gold:#f2b53a}
+*{box-sizing:border-box}
+body{margin:0;background:#e6e9f2;color:var(--ink);font:400 16px/1.5 "InstrumentN",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.serif{font-family:"FrauncesN",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1}
+.bar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;padding:28px 20px 8px}
+.bar h1{font-size:28px;font-weight:850;margin:0;letter-spacing:-.02em}
+.bar p{margin:4px 0 0;color:#4a5577;font-size:15px}
+.print{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 16px/1 "InstrumentN",sans-serif;cursor:pointer}
+.sheet{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-start;padding:24px 20px 60px}
+/* 4 x 6 in table card */
+.tent{position:relative;width:4in;height:6in;overflow:hidden;border-radius:.18in;background:radial-gradient(90% 70% at 50% 35%,#3a68dc,var(--table) 55%,var(--deep));color:#fff;padding:.32in .3in .28in;display:flex;flex-direction:column;align-items:center;text-align:center;box-shadow:0 20px 40px rgba(15,28,69,.25)}
+.tent .logo{font-size:.36in;font-weight:900;line-height:.9;letter-spacing:-.04em}
+.tent .logo span{display:block;font-size:.2in;font-weight:500;letter-spacing:-.02em;margin-top:.04in}
+.tent .p1,.tent .p2{position:absolute;border-radius:50%;width:1.5in;height:1.5in;object-fit:cover;box-shadow:0 .1in .2in rgba(4,14,50,.45)}
+.tent .p1{left:-.5in;top:1.35in}.tent .p2{right:-.55in;top:4.05in;width:1.3in;height:1.3in}
+.qrbox{position:relative;margin-top:.28in;background:#fff;border-radius:.16in;padding:.16in;width:2.1in;box-shadow:0 .1in .25in rgba(4,14,50,.35)}
+.qr{display:block;width:100%;height:auto}
+.tent h2,.tent .what,.tent .qrbox{position:relative;z-index:1}
+.tent h2{font-size:.3in;font-weight:900;line-height:1;letter-spacing:-.03em;margin:.22in 0 0}
+.tent .what{font-size:.135in;line-height:1.35;margin:.08in 0 0;max-width:3in;color:rgba(255,255,255,.9)}
+.tent .foot{margin-top:auto;font-size:.12in;color:rgba(255,255,255,.85)}
+.tent .sticker{position:absolute;right:.22in;top:.95in;width:.82in;height:.82in;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;transform:rotate(12deg);font-weight:900;font-size:.26in;line-height:.85;box-shadow:0 .05in .12in rgba(0,0,0,.25)}
+.tent .sticker small{display:block;font:700 .085in/1.1 "InstrumentN",sans-serif;margin-top:.02in}
+/* 3.5 x 2 in counter card */
+.card{width:3.5in;height:2in;border-radius:.14in;background:#fff;display:grid;grid-template-columns:1.45in 1fr;gap:.16in;align-items:center;padding:.2in;box-shadow:0 20px 40px rgba(15,28,69,.18)}
+.card .qrbox{margin:0;width:auto;padding:0;box-shadow:none}
+.card b{display:block;font-size:.24in;font-weight:900;line-height:.95;letter-spacing:-.03em}
+.card p{margin:.06in 0 0;font-size:.11in;line-height:1.35;color:#4a5577}
+.card .cta{display:inline-block;margin-top:.08in;padding:.04in .1in;border-radius:99px;background:var(--red);color:#fff;font-weight:700;font-size:.1in}
+.hint{max-width:900px;margin:0 auto;padding:0 20px 40px;color:#4a5577;font-size:14px}
+@page{size:letter;margin:.4in}
+@media print{
+  body{background:#fff}
+  .bar,.hint{display:none}
+  .sheet{padding:0;gap:.3in;justify-content:flex-start}
+  .tent,.card{box-shadow:none;outline:1px dashed #b8bfd4;outline-offset:.06in;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div><h1 class="serif">NOLA table card</h1><p>A 4 by 6 inch table card and a business-card-size counter card. Print on card stock, cut on the dashed lines.</p></div>
+  <button class="print" type="button" onclick="window.print()">Print the cards</button>
+</div>
+<div class="sheet">
+  <div class="tent">
+    <div class="logo serif">NOLA<span>Cajun Kitchen</span></div>
+    <img class="p1" src="https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/restaurants/restaurant-188803000000000000/menu/images/item-e60c3bac-16a6-47b1-8063-75d964309378.jpg&w=400&h=400&fit=cover&a=attention&q=85" alt="">
+    <img class="p2" src="https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/menu_service/restaurants/6dd69d93-418d-4657-a543-7b81f3ebad22/MenuItem/2f63b059-24ed-4860-91d1-28de9023bd22.jpg&w=400&h=400&fit=cover&a=attention&q=85" alt="">
+    <div class="sticker serif"><span>$5<small>Tue &amp; Wed</small></span></div>
+    <div class="qrbox"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" class="qr" role="img" aria-label="QR code for the NOLA Cajun Kitchen menu" class="segno"><path class="qrline" stroke="#0f1c45" d="M0 0.5h7m2 0h1m1 0h1m3 0h2m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m3 0h1m3 0h5m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h2m1 0h3m3 0h3m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h4m2 0h1m3 0h1m1 0h2m-23 1h1m1 0h4m1 0h2m1 0h5m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-31 1h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h3m3 0h3m-30 1h1m2 0h1m1 0h5m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h5m-32 1h1m1 0h3m2 0h1m1 0h6m1 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h1m-32 1h1m3 0h4m1 0h1m1 0h1m1 0h1m1 0h5m2 0h1m2 0h2m4 0h1m-33 1h2m1 0h1m3 0h1m1 0h3m3 0h1m1 0h2m4 0h3m3 0h2m-30 1h2m1 0h5m4 0h3m1 0h6m3 0h5m-20 1h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-31 1h2m2 0h1m1 0h1m1 0h4m2 0h1m3 0h1m1 0h1m1 0h5m-28 1h2m1 0h2m1 0h2m4 0h1m4 0h5m3 0h1m1 0h1m1 0h3m-33 1h2m4 0h2m2 0h1m2 0h2m1 0h2m1 0h1m3 0h5m1 0h2m1 0h1m-33 1h4m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m3 0h1m1 0h4m-29 1h2m1 0h2m2 0h1m1 0h2m1 0h3m5 0h2m2 0h1m1 0h1m2 0h1m-33 1h3m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h5m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h3m2 0h1m3 0h2m3 0h1m2 0h3m3 0h1m1 0h2m-33 1h1m3 0h1m2 0h1m3 0h4m1 0h1m3 0h1m1 0h3m1 0h3m1 0h1m1 0h1m-33 1h3m3 0h3m1 0h1m3 0h1m1 0h5m2 0h7m-22 1h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2m-32 1h7m3 0h2m6 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m2 0h7m3 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m7 0h1m1 0h1m3 0h6m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m4 0h2m1 0h1m3 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h8m-33 1h7m3 0h1m2 0h1m1 0h1m7 0h3m1 0h2"/></svg></div>
+    <h2 class="serif">Scan for the menu</h2>
+    <p class="what">Every dish with photos and prices, $5 Happy Bites on Tuesday and Wednesday, and build your own seafood boil.</p>
+    <p class="foot">378 Maple Ave #3104, Shrewsbury &nbsp;&middot;&nbsp; (774) 243-2375</p>
+  </div>
+  <div class="card">
+    <div class="qrbox"><svg viewBox="0 0 33 33" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" class="qr" role="img" aria-label="QR code for the NOLA Cajun Kitchen menu" class="segno"><path class="qrline" stroke="#0f1c45" d="M0 0.5h7m2 0h1m1 0h1m3 0h2m1 0h1m2 0h2m3 0h7m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h2m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m3 0h1m3 0h5m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h4m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m5 0h2m1 0h3m3 0h3m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h4m2 0h1m3 0h1m1 0h2m-23 1h1m1 0h4m1 0h2m1 0h5m1 0h1m1 0h1m3 0h4m1 0h2m1 0h1m-31 1h1m1 0h1m1 0h1m2 0h1m1 0h2m1 0h2m1 0h1m1 0h2m2 0h3m3 0h3m-30 1h1m2 0h1m1 0h5m2 0h1m2 0h2m2 0h1m2 0h1m1 0h1m2 0h5m-32 1h1m1 0h3m2 0h1m1 0h6m1 0h1m2 0h1m1 0h3m1 0h2m2 0h1m1 0h1m-32 1h1m3 0h4m1 0h1m1 0h1m1 0h1m1 0h5m2 0h1m2 0h2m4 0h1m-33 1h2m1 0h1m3 0h1m1 0h3m3 0h1m1 0h2m4 0h3m3 0h2m-30 1h2m1 0h5m4 0h3m1 0h6m3 0h5m-20 1h2m1 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m-31 1h2m2 0h1m1 0h1m1 0h4m2 0h1m3 0h1m1 0h1m1 0h5m-28 1h2m1 0h2m1 0h2m4 0h1m4 0h5m3 0h1m1 0h1m1 0h3m-33 1h2m4 0h2m2 0h1m2 0h2m1 0h2m1 0h1m3 0h5m1 0h2m1 0h1m-33 1h4m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m3 0h1m1 0h4m-29 1h2m1 0h2m2 0h1m1 0h2m1 0h3m5 0h2m2 0h1m1 0h1m2 0h1m-33 1h3m2 0h1m2 0h1m1 0h1m3 0h3m2 0h1m1 0h5m1 0h2m1 0h1m-31 1h1m3 0h1m1 0h3m2 0h1m3 0h2m3 0h1m2 0h3m3 0h1m1 0h2m-33 1h1m3 0h1m2 0h1m3 0h4m1 0h1m3 0h1m1 0h3m1 0h3m1 0h1m1 0h1m-33 1h3m3 0h3m1 0h1m3 0h1m1 0h5m2 0h7m-22 1h1m2 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m3 0h1m1 0h2m-32 1h7m3 0h2m6 0h2m1 0h1m1 0h2m1 0h1m1 0h1m1 0h2m-32 1h1m5 0h1m1 0h3m2 0h7m3 0h2m3 0h4m-32 1h1m1 0h3m1 0h1m1 0h2m7 0h1m1 0h1m3 0h6m2 0h1m-32 1h1m1 0h3m1 0h1m1 0h2m1 0h3m1 0h1m1 0h1m1 0h2m4 0h1m1 0h1m1 0h2m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h1m2 0h2m4 0h2m1 0h1m3 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h2m1 0h8m-33 1h7m3 0h1m2 0h1m1 0h1m7 0h3m1 0h2"/></svg></div>
+    <div><b class="serif">NOLA Cajun Kitchen</b><p>Scan for the full menu, the $5 Happy Bites and the boil builder. Order pickup in a tap.</p><span class="cta">Scan to order</span></div>
+  </div>
+</div>
+<p class="hint">The code opens nola-cajun-demo.vercel.app. If NOLA moves the site to its own web address, the code needs to be made again for that address.</p>
+</body>
+</html>
