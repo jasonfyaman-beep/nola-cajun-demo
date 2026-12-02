@@ -78,9 +78,12 @@ button{font:inherit;color:inherit}
 /* the stack */
 .stackwrap{position:relative;height:min(78vh,640px);perspective:1400px;perspective-origin:50% 0%}
 .stack{will-change:transform;position:absolute;left:50%;top:58%;width:min(36vw,470px);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(60deg) rotateZ(-22deg);transform-style:preserve-3d;--gap:34px;transition:--gap .6s}
-.stackwrap:hover .stack,.stack:focus-within{--gap:72px}
+.stackwrap:hover .stack,.stackwrap.fan .stack,.stack:focus-within{--gap:78px}
 .disc{position:absolute;inset:0;border:0;padding:0;border-radius:50%;background:#fff;cursor:pointer;transform:translateZ(calc(var(--i) * var(--gap) + var(--drop)));transition:transform .7s var(--ease);box-shadow:0 0 0 clamp(6px,.8vw,12px) #fff,0 16px 0 -2px #e6dcc4}
-.disc img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.disc img{width:100%;height:100%;border-radius:50%;object-fit:cover;transition:opacity .4s}
+.disc:not(:first-child) img{opacity:0}
+.disc:not(:first-child){background:radial-gradient(circle,#fff 58%,#f1ead8 60%,#fff 66%)}
+.stackwrap:hover .disc img,.stackwrap.fan .disc img,.stack:focus-within .disc img{opacity:1}
 .disc:hover{transform:translateZ(calc(var(--i) * var(--gap) + var(--drop) + 30px))}
 .stack.intro .disc{transition:none}
 .disc .tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateZ(22deg) rotateX(-60deg);padding:6px 12px;border-radius:99px;background:var(--ink);color:var(--yolk);font-weight:800;font-size:13px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}
@@ -223,7 +226,6 @@ body.locked{overflow:hidden}
   .rows{grid-template-columns:minmax(0,1fr)}
   .pbar{display:block}
   .plan li{grid-template-columns:48px minmax(0,1fr) auto}.plan li img{width:48px;height:48px}
-  .stackwrap .hint{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .up{opacity:1;transform:none;transition:none}
@@ -255,7 +257,7 @@ body.locked{overflow:hidden}
   </div>
   <div class="stackwrap" aria-label="A stack of Big Apple plates. Choose one to see the dish.">
     <div class="stack" id="stack"></div>
-    <p class="hint">Hover the stack, tap a plate.</p>
+    <p class="hint" id="stackHint">Hover the stack to fan it out, then pick a plate.</p>
   </div>
 </section>
 
@@ -411,8 +413,11 @@ const openDish = (n, p, d, k, from) => {
   sheet.classList.add("open"); document.body.classList.add("locked"); document.getElementById("sX").focus({preventScroll:true});
 };
 cats.addEventListener("click", e => { const b = e.target.closest(".dish"); if (!b) return; const [n, p, d, k] = flat[+b.dataset.i]; openDish(n, p, d, k, b); });
+const wrapEl = stack.parentElement;
+if (matchMedia("(hover: none)").matches) document.getElementById("stackHint").textContent = "Tap the stack to fan it out.";
 stack.addEventListener("click", e => {
   const b = e.target.closest(".disc"); if (!b) return;
+  if (matchMedia("(hover: none)").matches && !wrapEl.classList.contains("fan")) { wrapEl.classList.add("fan"); return; }
   const hit = Object.values(MENU).flat().flatMap(c => c[1]).find(it => it[0] === b.dataset.n);
   if (hit) openDish(hit[0], hit[1], hit[2], hit[3], b);
 });
