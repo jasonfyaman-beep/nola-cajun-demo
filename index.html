@@ -619,7 +619,7 @@ function place(){
   layout = plates.map((p, i) => {
     const l = L[i]; p.el.style.display = l ? "" : "none"; if (!l) return null;
     p.size = Math.round(l[2] * s); p.el.style.width = p.el.style.height = p.size + "px";
-    return {x:l[0] * W - p.size / 2, y:l[1] * H - p.size / 2};
+    return {x:l[0] * W - p.size / 2, y:Math.max(phone ? 66 : 78, l[1] * H - p.size / 2)};   /* never under the top bar */
   });
 }
 place(); addEventListener("resize", place);
