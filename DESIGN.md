@@ -1,29 +1,33 @@
-# NOLA Cajun Kitchen concept site: design system
+# NOLA Cajun Kitchen concept site v2: design system
 
-## Color (60 / 30 / 10)
+Built from the six sites in the reel (Supahero, 21st.dev, Originkit, Kawaii text effects, MotionSites, Fontshare).
+
+## Idea
+The blue table. NOLA shoots every menu photo from above on the same cobalt table, on blue-and-white plates and red checked paper.
+The site is that table: their real plates, cut round, scattered around a giant headline (after Family Style on Supahero). You can drag and fling them.
+
+## Color
 | Token | Value | Role |
 |---|---|---|
-| --white | #f9f7f3 | 60%. Page background for the daytime chapters, text on blue |
-| --blue | #14213d | 30%. Headings and body text on white; the night sections |
-| --blue-deep | #0d1629 | Footer, phone order bar, street backdrop |
-| --blue-soft | #4a5672 | Secondary text on white (contrast 7:1) |
-| --mist | #c3cad9 | Secondary text on blue |
-| --orange | #c8431b | 10%. Order buttons and the menu board's category strip only |
-| --neon | #ff5a2e | The lit NOLA sign tubes (light, not paint) |
-
-Rule: orange appears only where someone can order, or on the sign. Never on headings or decoration.
+| --table | #2453c4 | The table: hero, build-a-boil |
+| --paper | #fafaf7 | Menu and reading sections |
+| --ink | #0f1c45 | Text on paper; the visit section |
+| --red | #d7301c | Only where you can order |
+| --gold | #f2b53a | The $5 sticker only |
+| gingham | red/white check | The $5 Happy Bites special |
 
 ## Type
-- Besley (Clarendon style), weight 650 for headings, 400 body at 17.5px, italic for notes.
-- Board (Sofia Sans Extra Condensed 700, caps): menu board letters only.
-- Yellowtail + Tilt Neon: the neon sign only.
-
-## Imagery
-- No frames, boxes or captions. Each chapter is a photo that fills half the screen edge to edge and stays put while its text scrolls; on phones it runs full width at 4:5.
-- One full-width photo between chapters, with a slow drift.
-- Food photos are NOLA's own, from their Toast online menu, loaded through wsrv.nl (free resizer) at the size each screen needs, falling back to the original. Before this goes official: get the owner's OK and host the photos on the site itself.
+Fraunces (soft, wonky axes on, 800 to 900) for big words; Instrument Sans for everything you read. Self-hosted.
+Fontshare's fonts can't be downloaded in this build setup, so these are the closest free fonts.
 
 ## Components
-- Primary: hot-sauce-label button (orange field, white keyline inside the edge, 3px radius).
-- Everything else: underlined italic serif link.
-- Phone: order bar pinned to the bottom edge.
+- Order button: red, chunky, presses down like a real button.
+- Menu tabs: sliding pill indicator that follows scroll (21st.dev animated tabs).
+- Dish cards open a sheet with the big photo and an order button.
+- Build a boil: steppers per pound, live total (planning tool; ordering still happens on Toast).
+- Motion: one opening (headline lines rise through a mask while plates are dealt onto the table), plates drift with the mouse, scrolling slides them off the table.
+
+## Data
+Menu, prices, hours and photos from NOLA's Shrewsbury Toast page (Dec 2026). Photos hotlinked through wsrv.nl.
+Before this goes official: owner's OK on photos, then self-host them.
+The previous dusk-to-neon version lives at /classic.html.
