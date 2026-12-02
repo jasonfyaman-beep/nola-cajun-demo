@@ -1,4 +1,21 @@
 {
   "cleanUrls": true,
-  "headers": [{"source": "/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/big-apple",
+      "destination": "/big-apple/",
+      "permanent": false
+    }
+  ]
 }
