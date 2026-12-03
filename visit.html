@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Find us | NOLA Cajun Kitchen, Shrewsbury and West Boylston</title>
+<meta name="description" content="NOLA Cajun Kitchen: 378 Maple Ave, Shrewsbury and 340 W Boylston St, West Boylston. Map, hours and one-tap directions.">
+<meta name="theme-color" content="#2453c4">
+<link rel="preload" href="fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Find us: the map sits in a French Quarter arch, like the plates on the home page.
+   Green louvred shutters swing open to show it, and close and reopen when you switch kitchens. */
+@font-face{font-family:"FrauncesN";src:url(fonts/fraunces-latin-full-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"InstrumentN";src:url(fonts/instrument-sans-latin-wdth-normal.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+:root{
+  --table:#2453c4;--table-deep:#1a409f;--ink:#0f1c45;--ink-2:#4a5577;--line:rgba(15,28,69,.12);
+  --red:#d7301c;--red-hi:#bf2512;--gold:#f2b53a;--cream:#fff6e6;--shutter:#1f6b5c;--shutter-2:#185a4d;
+  --serif:"FrauncesN","Iowan Old Style",Georgia,serif;
+  --sans:"InstrumentN",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);--gut:clamp(18px,4.5vw,64px);
+  --gingham:repeating-linear-gradient(0deg,rgba(215,48,28,.42) 0 14px,transparent 14px 28px),repeating-linear-gradient(90deg,rgba(215,48,28,.42) 0 14px,transparent 14px 28px),#fff;
+}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--table)}
+body{font:400 17px/1.55 var(--sans);color:#fff;background:radial-gradient(120% 80% at 50% 20%,#2f5fd6 0%,var(--table) 50%,var(--table-deep) 100%);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.serif{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--red);color:#fff;font:600 17px/1 var(--sans);white-space:nowrap;cursor:pointer;text-decoration:none;box-shadow:0 6px 0 #8f1b0e,0 14px 30px rgba(15,28,69,.25);transition:transform .3s var(--ease),box-shadow .3s var(--ease),background .2s}
+.btn:hover{background:var(--red-hi);transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8f1b0e}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 #8f1b0e}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;height:68px;padding-top:env(safe-area-inset-top)}
+.logo{display:inline-flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-weight:850;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.logo i{font-style:normal;font-weight:500}
+.logo svg{width:16px;height:16px;flex:none}
+
+.head{text-align:center;padding:clamp(20px,4vw,40px) 0 0}
+h1{font-weight:900;font-size:clamp(54px,9vw,136px);line-height:.86;letter-spacing:-.045em}
+.sub{margin:16px auto 0;max-width:30em;font-size:clamp(17px,1.4vw,19px);color:rgba(255,255,255,.88)}
+.locs{position:relative;display:inline-flex;margin-top:26px;padding:5px;border-radius:999px;background:rgba(255,255,255,.14)}
+.locs button{position:relative;z-index:1;min-height:46px;padding:0 22px;border:0;border-radius:999px;background:none;color:#fff;font:600 16px/1 var(--sans);cursor:pointer;transition:color .3s}
+.locs button[aria-pressed=true]{color:var(--ink)}
+.locs .pill{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:#fff;transition:transform .5s var(--ease),width .5s var(--ease)}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(48px,6vw,80px) 0 0}
+
+/* the arch window */
+.arch{position:relative;width:min(100%,560px);margin-inline:auto;aspect-ratio:.82;padding:clamp(10px,1.6vw,16px);background:var(--cream);border-radius:50% 50% 18px 18px / 41% 41% 18px 18px;box-shadow:12px 14px 0 var(--ink)}
+.arch .in{position:relative;width:100%;height:100%;overflow:hidden;border-radius:50% 50% 10px 10px / 41% 41% 10px 10px;background:#dfe6f5;perspective:1400px;box-shadow:inset 0 0 0 3px rgba(240,182,60,.9)}
+.arch iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.9) contrast(1.03)}
+.shut{position:absolute;top:0;bottom:0;width:50.5%;z-index:2;background:
+    linear-gradient(90deg,var(--shutter-2) 0 9px,transparent 9px calc(100% - 9px),var(--shutter-2) calc(100% - 9px)),
+    repeating-linear-gradient(180deg,var(--shutter) 0 12px,#2a8573 12px 14px,var(--shutter-2) 14px 18px);
+  box-shadow:inset 0 0 0 3px var(--shutter-2);transition:transform 1.2s var(--ease)}
+.shut.l{left:0;transform-origin:0 50%}
+.shut.r{right:0;transform-origin:100% 50%}
+.shut::after{content:"";position:absolute;top:50%;width:8px;height:26px;margin-top:-13px;border-radius:4px;background:var(--gold)}
+.shut.l::after{right:10px}.shut.r::after{left:10px}
+.open .shut.l{transform:rotateY(-108deg)}
+.open .shut.r{transform:rotateY(108deg)}
+.rail{position:relative;width:min(100%,600px);margin:-6px auto 0;height:34px;border-radius:4px;background:
+  repeating-linear-gradient(90deg,transparent 0 14px,var(--ink) 14px 18px),linear-gradient(var(--ink) 0 5px,transparent 5px calc(100% - 5px),var(--ink) calc(100% - 5px));z-index:2}
+.box{width:min(100%,600px);margin:0 auto;height:22px;border-radius:0 0 8px 8px;background:var(--gingham);box-shadow:0 10px 24px rgba(4,14,50,.3)}
+.hint{margin-top:14px;text-align:center;font-size:14px;color:rgba(255,255,255,.72)}
+
+/* the info card */
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(24px,3vw,38px);box-shadow:0 30px 60px rgba(4,14,50,.35)}
+.card h2{font-weight:850;font-size:clamp(30px,3vw,40px);line-height:1;letter-spacing:-.02em}
+.st{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:8px 14px;border-radius:999px;background:#eef2fb;font-weight:600;font-size:15px}
+.dot{width:10px;height:10px;border-radius:50%;background:#9aa3bd}
+.dot.open{background:#22a35a;box-shadow:0 0 0 4px rgba(34,163,90,.2)}
+.addr{margin-top:18px;font-weight:800;font-size:clamp(21px,2vw,25px);line-height:1.2}
+.note{margin-top:4px;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:10px}
+.u{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;font:600 16px/1 var(--sans);color:var(--ink);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;cursor:pointer}
+.hours{width:100%;margin-top:14px;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:5px 0;color:var(--ink-2)}
+.hours td:last-child{text-align:right}
+.hours tr.today td{color:var(--ink);font-weight:700}
+.hours-note{margin-top:14px;color:var(--ink-2);font-size:15px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:20px}
+.go a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:74px;border-radius:16px;background:#f2f4fa;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);transition:background .2s,transform .2s var(--ease)}
+.go a:hover{background:#e6ebf7;transform:translateY(-2px)}
+.go svg{width:26px;height:26px}
+.card .btn{width:100%;margin-top:18px}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:64px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px;color:rgba(255,255,255,.75)}
+footer a{display:inline-block;padding:12px 0;margin:-12px 0}
+
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){
+  .top .btn{display:none}
+  .locs{display:flex;width:100%}.locs button{flex:1;padding:0 10px}
+  .card{border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){.shut{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo serif" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>NOLA <i>Cajun Kitchen</i></a>
+    <a class="btn sm" id="topOrder" href="#" target="_blank" rel="noopener">Order pickup</a>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1 class="serif">Come find us.</h1>
+      <p class="sub">Two kitchens: the new one with indoor seating on Maple Ave in Shrewsbury, and the original on Route 12 in West Boylston.</p>
+      <div class="locs" role="group" aria-label="Which kitchen" id="locs"><span class="pill" id="pill"></span>
+        <button type="button" data-loc="shrewsbury" aria-pressed="true">Shrewsbury</button>
+        <button type="button" data-loc="wb" aria-pressed="false">West Boylston</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div>
+        <div class="arch" id="arch">
+          <div class="in">
+            <iframe id="map" title="Map of NOLA Cajun Kitchen" src="about:blank" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <span class="shut l" aria-hidden="true"></span><span class="shut r" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div class="rail" aria-hidden="true"></div>
+        <div class="box" aria-hidden="true"></div>
+        <p class="hint">On a phone, drag the map with two fingers.</p>
+      </div>
+
+      <section class="card" aria-labelledby="name">
+        <h2 class="serif" id="name">Shrewsbury</h2>
+        <span class="st"><i class="dot" id="dot"></i><span id="stText">Checking hours</span></span>
+        <p class="addr" id="addr"></p>
+        <p class="note" id="note"></p>
+        <div class="row"><a class="u" id="tel" href="#"></a><button class="u" type="button" id="copy">Copy address</button></div>
+        <table class="hours" id="hoursT" aria-label="Online ordering hours"><tbody id="hours"></tbody></table>
+        <p class="hours-note" id="hoursNote"></p>
+        <div class="go">
+          <a id="gGoogle" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="#d7301c"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>Google Maps</a>
+          <a id="gApple" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 21 3l-6 18-3-7z" fill="#0f1c45"/></svg>Apple Maps</a>
+          <a id="gWaze" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-5 0-8.5 3.3-8.5 7.5 0 1.6.6 3 1.5 4.2L4 19l3.6-1.4c1.3.6 2.8.9 4.4.9 5 0 8.5-3.2 8.5-7S17 4 12 4z" fill="none" stroke="#0f1c45" stroke-width="2"/><circle cx="9.3" cy="10.5" r="1.1" fill="#0f1c45"/><circle cx="14.7" cy="10.5" r="1.1" fill="#0f1c45"/></svg>Waze</a>
+        </div>
+        <a class="btn" id="order" href="#" target="_blank" rel="noopener">Order pickup</a>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <a href="./">Back to the menu</a>
+    <span>Concept site for NOLA Cajun Kitchen.</span>
+  </footer>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s), q = encodeURIComponent;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Sunday first, online ordering hours (Shrewsbury) */
+const HOURS = [[12, 17.75], null, [11, 19.75], [11, 19.75], [11, 19.75], [11, 19.75], [11, 19.75]];
+const LOC = {
+  shrewsbury: {name:"Shrewsbury", addr:"378 Maple Ave #3104, Shrewsbury, MA 01545", note:"In The Marketplace, off Route 9. Indoor seating.", phone:"(774) 243-2375", tel:"+17742432375", order:"https://order.toasttab.com/online/nola-shrewsbury", hours:true},
+  wb: {name:"West Boylston", addr:"340 W Boylston St, West Boylston, MA 01583", note:"The original, on Route 12.", phone:"(774) 261-8008", tel:"+17742618008", order:"https://order.toasttab.com/online/nola-wb", hours:false}
+};
+const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const clock = h => { const m = Math.round((h % 1) * 60), hh = Math.floor(h), ap = hh >= 12 ? "pm" : "am", x = hh % 12 || 12; return `${x}${m ? ":" + String(m).padStart(2, "0") : ""} ${ap}`; };
+const now = () => { const f = new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", weekday:"short", hour:"numeric", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date()); const g = t => f.find(p => p.type === t).value; return {d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")), t:+g("hour") % 24 + +g("minute") / 60}; };
+
+const params = new URLSearchParams(location.search);
+let loc = params.get("loc") in LOC ? params.get("loc") : "shrewsbury";
+const embed = l => `https://maps.google.com/maps?q=${q("NOLA Cajun Kitchen, " + l.addr)}&z=16&output=embed`;
+
+const status = () => {
+  const l = LOC[loc], dot = $("#dot"), st = $("#stText");
+  if (!l.hours) { dot.className = "dot"; st.textContent = "Hours on its order page"; return; }
+  const n = now(), r = HOURS[n.d];
+  if (r && n.t >= r[0] && n.t < r[1]) { dot.className = "dot open"; st.textContent = `Open now, orders until ${clock(r[1])}`; return; }
+  dot.className = "dot";
+  for (let i = 0; i < 8; i++) { const d = (n.d + i) % 7, h = HOURS[d]; if (h && (i > 0 || n.t < h[0])) { st.textContent = `Closed, opens ${i === 0 ? "today" : i === 1 ? "tomorrow" : DAYS[d]} at ${clock(h[0])}`; return; } }
+};
+const fill = () => {
+  const l = LOC[loc], n = now();
+  document.querySelectorAll("#locs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.loc === loc));
+  movePill();
+  $("#name").textContent = l.name; $("#addr").textContent = l.addr.replace(/, MA \d+$/, ", MA"); $("#note").textContent = l.note;
+  $("#tel").href = "tel:" + l.tel; $("#tel").textContent = l.phone;
+  $("#gGoogle").href = `https://www.google.com/maps/dir/?api=1&destination=${q("NOLA Cajun Kitchen, " + l.addr)}`;
+  $("#gApple").href = `https://maps.apple.com/?q=${q("NOLA Cajun Kitchen")}&address=${q(l.addr)}&dirflg=d`;
+  $("#gWaze").href = `https://waze.com/ul?q=${q(l.addr)}&navigate=yes`;
+  $("#order").href = $("#topOrder").href = l.order; $("#order").textContent = "Order pickup from " + l.name;
+  $("#map").title = "Map: NOLA Cajun Kitchen " + l.name + ", " + l.addr;
+  $("#hoursT").hidden = !l.hours;
+  $("#hours").innerHTML = l.hours ? [2,3,4,5,6,0,1].map(d => `<tr${d === n.d ? ' class="today"' : ""}><td>${DAYS[d]}</td><td>${HOURS[d] ? clock(HOURS[d][0]) + " to " + clock(HOURS[d][1]) : "Closed"}</td></tr>`).join("") : "";
+  $("#hoursNote").textContent = l.hours ? "Online ordering hours." : "West Boylston's hours are on its order page.";
+  status();
+  history.replaceState(null, "", "?loc=" + loc);
+};
+const pill = $("#pill");
+function movePill(){ const b = document.querySelector('#locs button[aria-pressed="true"]'); if (!b) return; pill.style.width = b.offsetWidth + "px"; pill.style.transform = `translateX(${b.offsetLeft}px)`; }
+addEventListener("resize", movePill); document.fonts && document.fonts.ready.then(movePill);
+
+/* shutters: open once the map has loaded; close, swap, reopen when switching */
+const arch = $("#arch"), map = $("#map");
+let opened = false;
+const openUp = () => { if (!opened) { opened = true; arch.classList.add("open"); } };
+map.addEventListener("load", () => { if (map.src !== "about:blank") setTimeout(openUp, 150); });
+const go = k => {
+  if (k === loc) return; loc = k;
+  if (reduce) { fill(); map.src = embed(LOC[loc]); return; }
+  opened = false; arch.classList.remove("open"); fill();
+  setTimeout(() => { map.src = embed(LOC[loc]); setTimeout(openUp, 1800); }, 650);
+};
+document.querySelectorAll("#locs button").forEach(b => b.addEventListener("click", () => go(b.dataset.loc)));
+fill(); map.src = embed(LOC[loc]);
+setTimeout(openUp, reduce ? 0 : 1800);   /* open anyway if the map is slow */
+setInterval(status, 30000);
+
+$("#copy").addEventListener("click", async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(LOC[loc].addr); b.textContent = "Copied"; } catch (err) { b.textContent = LOC[loc].addr; }
+  setTimeout(() => b.textContent = "Copy address", 1800);
+});
+}
+</script>
+</body>
+</html>
