@@ -19,7 +19,7 @@ body{margin:0;color:#fff;font:400 17px/1.5 "InstrumentN",-apple-system,BlinkMacS
 main{width:min(560px,100% - 36px);margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:10px}
-.brand{display:flex;justify-content:space-between;align-items:center;font-size:15px}
+.brand{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:center;font-size:15px}
 .brand b{font-family:"FrauncesN",Georgia,serif;font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:850;font-size:21px;letter-spacing:-.02em}
 .brand a{opacity:.85}
 h1{font-weight:900;font-size:clamp(48px,13vw,76px);line-height:.88;letter-spacing:-.04em;margin:34px 0 14px}
@@ -45,6 +45,7 @@ h1{font-weight:900;font-size:clamp(48px,13vw,76px);line-height:.88;letter-spacin
 .toast{visibility:hidden;position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,140%);padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:15px;box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .5s var(--ease);white-space:nowrap}
 .toast.on{visibility:visible;transform:translate(-50%,0)}
 footer{margin-top:30px;font-size:13px;color:rgba(255,255,255,.7);text-align:center}
+@media (pointer:coarse){.brand a,footer a{display:inline-block;padding:12px 4px;margin:-12px -4px}}
 @media (max-width:380px){.dishes{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.btn,.dish,.toast{transition:none}}
 </style>

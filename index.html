@@ -281,6 +281,12 @@ body.locked{overflow:hidden}
   .crowd .grid{grid-template-columns:minmax(0,1fr)}
   .ticket{transform:none}
 }
+@media (pointer:coarse){
+  a.link{display:inline-flex;align-items:center;min-height:40px}
+  footer a{display:inline-block;padding:12px 0;margin:-12px 0}
+  .logo{display:inline-flex;align-items:center;min-height:40px}
+}
+@media (max-width:380px){.headline .big{font-size:min(108px,30vw)}}
 @media (prefers-reduced-motion:reduce){
   .up{opacity:1;transform:none;transition:none}
   .sticker:hover{animation:none}
