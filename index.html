@@ -580,12 +580,12 @@ const MENU = [
 ];
 /* colour, text colour and one line for each section's band */
 const BAND = {
-  "Appetizers": ["#f2b53a", "#0f1c45", "Boudin, gator and crawdads, breaded and fried. Made for sharing."],
-  "Gumbo & plates": ["#6e2614", "#fff6e6", "Dark roux, the Cajun trinity, a scoop of rice."],
-  "Po' boys": ["#5b2a86", "#fff", "Cornmeal-crusted and fried golden."],
-  "Baskets": ["#2f6b45", "#fff", "Fried seafood by the basket."],
-  "Boils": ["#d7301c", "#fff", "Shell it with your hands. Napkins included."],
-  "Sides & sweets": ["#2453c4", "#fff", "Beignets under a snowfall of powdered sugar, and everything that goes on the side."]
+  "Appetizers": ["#f2b53a", "#0f1c45", "Boudin, gator and crawdads, breaded and fried. Made for sharing.", "gator"],
+  "Gumbo & plates": ["#6e2614", "#fff6e6", "Dark roux, the Cajun trinity, a scoop of rice.", "jambalaya"],
+  "Po' boys": ["#5b2a86", "#fff", "Cornmeal-crusted and fried golden.", "pboyster"],
+  "Baskets": ["#2f6b45", "#fff", "Fried seafood by the basket.", "bkcalamari"],
+  "Boils": ["#d7301c", "#fff", "Shell it with your hands. Napkins included.", "crawfish"],
+  "Sides & sweets": ["#2453c4", "#fff", "Beignets under a snowfall of powdered sugar, and everything that goes on the side.", "sidenoodles"]
 };
 const CLASSIC = new Set(["Boudin balls (4)", "Natchitoches meat pie", "NOLA gumbo", "Red beans & rice", "Étouffée", "Jambalaya", "Fried shrimp po' boy", "Fried Louisiana oyster po' boy", "Beignets"]);
 const BITES = [["Fried pickles", "pickles"], ["Fried cauliflower", "cauli"], ["Fried okra", "okra"], ["Hush puppies", "hushpup"]];
@@ -611,7 +611,7 @@ cats.innerHTML = MENU.map(([cat, note, items], ci) => {
   const withPh = items.filter(i => i[3]), noPh = items.filter(i => !i[3]);
   const cards = withPh.map(it => { flat.push([...it, cat]); return `<li><button class="dish" type="button" data-i="${flat.length - 1}"><span class="ph"><img data-c="${it[3]}" alt="" loading="lazy" decoding="async" width="400" height="400">${CLASSIC.has(it[0]) ? `<span class="classic">Louisiana<br>classic</span>` : ""}<span class="add" aria-hidden="true">+</span></span><span class="meta"><b>${esc(it[0])}</b><span class="pr tnum">${esc(money(it[1]))}</span>${it[2] ? `<span class="d">${esc(it[2])}</span>` : ""}</span></button></li>`; }).join("");
   const rows = noPh.map(it => `<li><b>${esc(it[0])}</b><span class="tnum">${esc(money(it[1]))}</span>${it[2] ? `<small>${esc(it[2])}</small>` : ""}</li>`).join("");
-  const [c, on, line] = BAND[cat] || ["#2453c4", "#fff", ""], lead = withPh[0];
+  const [c, on, line, pick] = BAND[cat] || ["#2453c4", "#fff", ""], lead = withPh.find(i => i[3] === pick) || withPh[0];
   const band = `<header class="band${on === "#0f1c45" ? " light" : ""}"><div><h3>${esc(cat)}</h3>${line ? `<p>${esc(line)}</p>` : ""}${note ? `<small>${esc(note)}</small>` : ""}</div>${lead ? `<span class="arch" aria-hidden="true"><span><img data-c="${lead[3]}" alt="" loading="lazy" decoding="async" width="300" height="375"></span></span>` : ""}</header>`;
   return `<div class="cat" id="m-${slug(cat)}" role="tabpanel" aria-labelledby="t-${slug(cat)}" style="--c:${c};--on:${on}">${band}<ul class="dishes">${cards}</ul>${rows ? `<ul class="rows">${rows}</ul>` : ""}</div>`;
 }).join("");
