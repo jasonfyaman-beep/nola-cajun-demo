@@ -167,11 +167,33 @@ button{font:inherit;color:inherit}
 .fine{margin-top:40px;font-size:14px;color:var(--ink-2)}
 
 /* ---------- build a boil ---------- */
-.boil{position:relative;overflow:hidden;background:radial-gradient(80% 70% at 30% 40%,var(--table-hi),var(--table) 60%,var(--table-deep));color:#fff;padding:clamp(80px,10vw,140px) 0}
+.boil{position:relative;overflow:clip;background:radial-gradient(80% 70% at 30% 40%,var(--table-hi),var(--table) 60%,var(--table-deep));color:#fff;padding:clamp(80px,10vw,140px) 0}
 .boil .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
 .boil .sec-lede{color:rgba(255,255,255,.85)}
-.bigplate{position:relative;width:min(440px,90%);aspect-ratio:1;margin:46px 0 0;border-radius:50%}
-.bigplate img{width:100%;height:100%;border-radius:50%;object-fit:cover;box-shadow:0 40px 70px rgba(4,14,50,.55)}
+.bigplate{position:relative;width:min(540px,100%);aspect-ratio:1/.86;margin:40px 0 0}
+/* the boil: poured out on newspaper on the blue table. Pieces fall onto the pile, sauce spreads under it, steam comes off */
+.tbl{position:absolute;inset:0}
+.paper{position:absolute;left:3%;right:3%;top:12%;bottom:4%;border-radius:4px;transform:perspective(900px) rotateX(44deg) rotateZ(-5deg);transform-origin:50% 62%;
+  background:linear-gradient(90deg,transparent 0 31.5%,#ebe5d6 31.5% 34.5%,transparent 34.5% 65.5%,#ebe5d6 65.5% 68.5%,transparent 68.5%),repeating-linear-gradient(180deg,#ebe5d6 0 9px,#cfcabc 9px 11px);
+  box-shadow:0 34px 46px rgba(4,14,50,.5)}
+.paper::before{content:"";position:absolute;left:5%;right:5%;top:0;height:15%;background:#ebe5d6 linear-gradient(90deg,#2b3250 0 22%,transparent 22% 25%,#2b3250 25% 61%,transparent 61% 64%,#2b3250 64% 80%,transparent 80%) 0 55%/100% 46% no-repeat}
+.paper::after{content:"";position:absolute;right:5%;top:20%;width:26%;height:24%;background:#c9c3b4;box-shadow:inset 0 0 0 2px #b4ae9f}
+.sauce{position:absolute;left:50%;top:58%;width:66%;height:34%;translate:-50% -50%;scale:0;border-radius:48% 52% 46% 54%/56% 44% 56% 44%;
+  background:radial-gradient(34% 28% at 40% 36%,rgba(255,196,140,.45),transparent 70%),radial-gradient(closest-side,#b8371a 70%,#94280f 96%,rgba(148,40,15,0));transition:scale .9s cubic-bezier(.34,1.56,.64,1),filter .5s}
+.sauce.extra{filter:saturate(1.2) brightness(1.1) contrast(1.05)}
+.pile{position:absolute;inset:0}
+.pc{position:absolute;aspect-ratio:1;translate:-50% -50%}
+.pc svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.pc .sh{position:absolute;left:16%;right:4%;top:44%;bottom:10%;border-radius:50%;background:rgba(70,20,6,.34)}
+.steam{position:absolute;left:50%;top:22%;width:40%;height:34%;translate:-50% 0;opacity:0;transition:opacity .8s;pointer-events:none}
+.tbl.hot .steam{opacity:1}
+.steam i{position:absolute;bottom:0;width:12%;height:70%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.5) 50%,rgba(255,255,255,0));animation:steam 3.2s ease-in-out infinite}
+.steam i:nth-child(1){left:18%}.steam i:nth-child(2){left:46%;animation-delay:1.1s}.steam i:nth-child(3){left:72%;animation-delay:2.1s}
+@keyframes steam{0%{transform:translateY(30%) scaleX(.7);opacity:0}35%{opacity:.7}100%{transform:translateY(-60%) scaleX(1.5) skewX(10deg);opacity:0}}
+.empty{position:absolute;left:0;right:0;top:52%;text-align:center;color:rgba(15,28,69,.6);font-weight:600;font-size:15px;transition:opacity .4s;pointer-events:none}
+.tbl.hot .empty{opacity:0}
+.bigplate .total{z-index:2}
+@media (min-width:961px){.boil .grid>div:first-child{align-self:stretch}.boilstage{position:sticky;top:96px}}
 .total{position:absolute;right:-6%;bottom:6%;background:#fff;color:var(--ink);border-radius:24px;padding:16px 22px;box-shadow:0 20px 40px rgba(4,14,50,.4);min-width:170px}
 .total small{display:block;font-size:13px;color:var(--ink-2)}
 .total b{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1;font-weight:900;font-size:46px;line-height:1;letter-spacing:-.03em}
@@ -293,6 +315,13 @@ body.locked{overflow:hidden}
   .kitchens{grid-template-columns:minmax(0,1fr)}
   .bigplate{margin:28px auto 0}
   .total{right:0}
+  /* phones and tablets: the table sticks at the top while you pick, so you can watch things land */
+  .boil .grid{gap:0}
+  .boil .grid>div:first-child{display:contents}
+  .boilstage{position:sticky;top:64px;z-index:4;width:min(400px,100%);padding-bottom:10px;background:linear-gradient(var(--table) 88%,rgba(36,83,196,0))}
+  .boil .picker{position:relative;z-index:1;margin-top:18px}
+  .bigplate .total{right:0;bottom:2%;padding:10px 14px;min-width:0;border-radius:16px}
+  .bigplate .total b{font-size:32px}
 }
 @media (max-width:640px){
   .top{height:60px}.tabs-wrap{top:60px}
@@ -321,6 +350,8 @@ body.locked{overflow:hidden}
 }
 @media (max-width:380px){.headline .big{font-size:min(108px,30vw)}}
 @media (prefers-reduced-motion:reduce){
+  .steam i{animation:none;opacity:.35}
+  .sauce{transition:none}
   .up{opacity:1;transform:none;transition:none}
   .sticker:hover{animation:none}
   .steam{display:none}
@@ -394,12 +425,36 @@ body.locked{overflow:hidden}
   </div>
 </section>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<pattern id="kern" width="9" height="8" patternUnits="userSpaceOnUse"><rect x=".8" y=".8" width="7.4" height="6.4" rx="2.6" fill="#ffdc63" stroke="#d9a21f" stroke-width=".8"/></pattern>
+<symbol id="p-shrimp" viewBox="0 0 100 100"><path d="M34 74C18 60 22 30 46 24c16-4 30 4 32 18" fill="none" stroke="#0f1c45" stroke-width="24" stroke-linecap="round"/><path d="M34 74C18 60 22 30 46 24c16-4 30 4 32 18" fill="none" stroke="#f28a4b" stroke-width="18" stroke-linecap="round"/><path d="M34 74C18 60 22 30 46 24c16-4 30 4 32 18" fill="none" stroke="#b8441c" stroke-opacity=".55" stroke-width="18" stroke-dasharray="2.2 9"/><path d="M30 56c2-12 8-22 18-26" fill="none" stroke="#ffc49a" stroke-width="3" stroke-linecap="round"/><path d="M34 74l-15 9 6-14-13-3 17-5z" fill="#e5703a" stroke="#0f1c45" stroke-width="3" stroke-linejoin="round"/><path d="M71 40c8-7 23-3 23 10s-13 15-21 9z" fill="#e5703a" stroke="#0f1c45" stroke-width="3" stroke-linejoin="round"/><circle cx="84" cy="47" r="2.4" fill="#0f1c45"/><path d="M92 46c6-10 8-24 3-36M90 53c9-4 10-14 9-24" fill="none" stroke="#0f1c45" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="p-shrimp2" viewBox="0 0 100 100"><path d="M34 74C18 60 22 30 46 24c16-4 30 4 32 18" fill="none" stroke="#0f1c45" stroke-width="24" stroke-linecap="round"/><path d="M34 74C18 60 22 30 46 24c16-4 30 4 32 18" fill="none" stroke="#f49a5c" stroke-width="18" stroke-linecap="round"/><path d="M34 74C18 60 22 30 46 24c16-4 30 4 32 18" fill="none" stroke="#b8441c" stroke-opacity=".5" stroke-width="18" stroke-dasharray="2.2 9"/><path d="M30 56c2-12 8-22 18-26" fill="none" stroke="#ffcfa8" stroke-width="3" stroke-linecap="round"/><path d="M34 74l-15 9 6-14-13-3 17-5z" fill="#e5703a" stroke="#0f1c45" stroke-width="3" stroke-linejoin="round"/><ellipse cx="78" cy="43" rx="9" ry="8" fill="#ffdcc0" stroke="#0f1c45" stroke-width="3"/></symbol>
+<symbol id="p-crab" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 84L44 56L88 48M20 90L50 64L90 76M12 76L38 50L58 12" stroke="#0f1c45" stroke-width="15"/><path d="M16 84L44 56L88 48M20 90L50 64L90 76M12 76L38 50L58 12" stroke="#e2562b" stroke-width="10"/><path d="M18 80L44 54L86 46M22 86L50 61L88 73M14 72L38 47L56 14" stroke="#ff9a6e" stroke-width="2.4"/></g><g fill="#c9441f" stroke="#0f1c45" stroke-width="2.6"><circle cx="44" cy="56" r="6"/><circle cx="50" cy="64" r="6"/><circle cx="38" cy="50" r="6"/><circle cx="16" cy="84" r="7" fill="#ffe2c6"/></g></symbol>
+<symbol id="p-dcrab" viewBox="0 0 100 100"><g stroke-linecap="round" fill="none"><path d="M28 62l-18 8M27 55H8M29 48l-16-8M72 62l18 8M73 55h19M71 48l16-8" stroke="#0f1c45" stroke-width="7"/><path d="M28 62l-18 8M27 55H8M29 48l-16-8M72 62l18 8M73 55h19M71 48l16-8" stroke="#d9612f" stroke-width="3.5"/><path d="M38 40c-8-10-6-22 4-28M62 40c8-10 6-22-4-28" stroke="#0f1c45" stroke-width="9"/><path d="M38 40c-8-10-6-22 4-28M62 40c8-10 6-22-4-28" stroke="#d9612f" stroke-width="5"/></g><g fill="#c8502c" stroke="#0f1c45" stroke-width="2.6" stroke-linejoin="round"><path d="M42 12c-8-2-14 4-12 10l8-2zM58 12c8-2 14 4 12 10l-8-2z"/><ellipse cx="50" cy="56" rx="27" ry="19"/></g><path d="M34 50c8-6 24-6 32 0" fill="none" stroke="#ff9a6e" stroke-width="2.6" stroke-linecap="round"/><g fill="#9e3418"><circle cx="40" cy="60" r="2"/><circle cx="50" cy="64" r="2"/><circle cx="60" cy="60" r="2"/></g><circle cx="45" cy="40" r="2.6" fill="#0f1c45"/><circle cx="55" cy="40" r="2.6" fill="#0f1c45"/></symbol>
+<symbol id="p-mussel" viewBox="0 0 100 100"><path d="M50 12c15 6 21 32 14 54-5 16-12 22-18 20-9-4-15-21-13-42 2-18 9-34 17-32z" fill="#1d2b2a" stroke="#0f1c45" stroke-width="3"/><path d="M50 18c11 6 16 28 10 46-4 13-9 17-13 16" fill="none" stroke="#6fc06a" stroke-width="4" stroke-linecap="round"/><path d="M44 30c-3 12-3 26 1 38" fill="none" stroke="#3f5c58" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="53" cy="48" rx="7" ry="14" fill="#f2b37a" stroke="#0f1c45" stroke-width="2"/></symbol>
+<symbol id="p-clam" viewBox="0 0 100 100"><path d="M14 64c0-25 16-42 36-42s36 17 36 42c-10 10-62 10-72 0z" fill="#ead8b0" stroke="#0f1c45" stroke-width="3" stroke-linejoin="round"/><path d="M50 70L30 28M50 70L50 24M50 70L70 28M50 70L20 46M50 70L80 46" stroke="#b39461" stroke-width="2.2" stroke-linecap="round"/><path d="M40 70h20l-3 9H43z" fill="#c9ae7a" stroke="#0f1c45" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+<symbol id="p-craw" viewBox="0 0 100 100"><path d="M44 26c-6-10-22-16-30-10M56 26c6-10 22-16 30-10" fill="none" stroke="#0f1c45" stroke-width="1.6" stroke-linecap="round"/><g fill="#d2391e" stroke="#0f1c45" stroke-width="2.6" stroke-linejoin="round"><path d="M42 30c-12-4-22-14-18-24 8 0 16 10 18 20zM58 30c12-4 22-14 18-24-8 0-16 10-18 20z"/><ellipse cx="50" cy="42" rx="11" ry="15"/><path d="M41 56h18l-2 8H43zM43 64h14l-2 7H45zM45 71h10l-1 6h-8z"/><path d="M46 77l-9 11 13-4 13 4-9-11z" fill="#e8562e"/></g><path d="M45 34c2-3 8-3 10 0" fill="none" stroke="#ff8a6a" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="p-lob" viewBox="0 0 100 100"><g fill="#e0532c" stroke="#0f1c45" stroke-width="3" stroke-linejoin="round"><path d="M28 16h44l-4 16H32z"/><path d="M32 32h36l-3 14H35z"/><path d="M35 46h30l-3 13H38z"/><path d="M38 59h24l-3 11H41z"/><path d="M42 70l-18 20 26-8 26 8-18-20z" fill="#f07a4a"/></g><ellipse cx="50" cy="18" rx="19" ry="6" fill="#fff1e4" stroke="#0f1c45" stroke-width="2.6"/><path d="M36 36h28M39 50h22" stroke="#ff9a6e" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="p-corn" viewBox="0 0 100 100"><rect x="24" y="12" width="52" height="76" rx="20" fill="#f6c642" stroke="#0f1c45" stroke-width="3"/><rect x="28" y="18" width="44" height="64" rx="16" fill="url(#kern)"/><ellipse cx="50" cy="16" rx="18" ry="5" fill="#fff0b8" stroke="#0f1c45" stroke-width="2.4"/></symbol>
+<symbol id="p-pot" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="34" ry="28" fill="#b55a3f" stroke="#0f1c45" stroke-width="3"/><ellipse cx="48" cy="50" rx="25" ry="19" fill="#f6e1a6" stroke="#d9b468" stroke-width="2"/><g fill="#7e3a26"><circle cx="78" cy="44" r="2"/><circle cx="74" cy="66" r="2"/><circle cx="24" cy="66" r="2"/></g></symbol>
+<symbol id="p-kiel" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="#8a301e" stroke="#0f1c45" stroke-width="3"/><circle cx="50" cy="50" r="24" fill="#c7664b"/><g fill="#f3c2a8"><circle cx="42" cy="42" r="2.4"/><circle cx="58" cy="46" r="2"/><circle cx="48" cy="58" r="2.2"/><circle cx="60" cy="58" r="1.8"/><circle cx="38" cy="54" r="1.8"/></g></symbol>
+<symbol id="p-nood" viewBox="0 0 100 100"><g fill="none" stroke-linecap="round"><path d="M16 50c10-20 20 20 30 0s20 20 30 0 10 10 10 10M20 36c12-14 18 18 30 2s20 14 28 0M20 64c12 12 20-16 30 2s20-12 30 2M30 26c6 10 14-8 22 4s14-6 20 2M30 76c8-8 16 8 24-2s14 6 18-2" stroke="#0f1c45" stroke-width="7"/><path d="M16 50c10-20 20 20 30 0s20 20 30 0 10 10 10 10M20 36c12-14 18 18 30 2s20 14 28 0M20 64c12 12 20-16 30 2s20-12 30 2M30 26c6 10 14-8 22 4s14-6 20 2M30 76c8-8 16 8 24-2s14 6 18-2" stroke="#f4d27a" stroke-width="4.4"/></g><g fill="#4f8f3a"><circle cx="40" cy="44" r="2.4"/><circle cx="60" cy="58" r="2.4"/><circle cx="54" cy="34" r="2"/></g></symbol>
+</defs></svg>
 <section class="boil" id="boil" aria-labelledby="h-boil">
   <div class="wrap grid">
     <div>
       <h2 class="sec-title serif up" id="h-boil">Build a boil</h2>
       <p class="sec-lede up">Pick your seafood by the pound and your sides. Everything gets poached in NOLA's spice blend, then tossed in the Secret Sauce.</p>
-      <div class="bigplate up" id="bigplate"><img data-k="sampler" data-w="900" alt="A seafood boil: shrimp, mussels and snow crab tossed in a red Cajun sauce"><div class="total" aria-live="polite"><small>Your boil</small><b class="tnum" id="total">$0</b><small id="totalNote">before tax</small></div></div>
+      <div class="bigplate boilstage up" id="bigplate">
+        <div class="tbl" id="tbl" role="img" aria-label="Your boil, poured out on newspaper">
+          <div class="paper" aria-hidden="true"></div>
+          <div class="sauce" id="sauce" aria-hidden="true"></div>
+          <div class="pile" id="pile" aria-hidden="true"></div>
+          <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+          <p class="empty" id="boilEmpty" aria-hidden="true">Add something and it lands here</p>
+        </div>
+        <div class="total" aria-live="polite"><small>Your boil</small><b class="tnum" id="total">$0</b><small id="totalNote">before tax</small></div>
+      </div>
     </div>
     <div class="picker up">
       <h3>Seafood, by the pound</h3><ul id="seafood"></ul>
@@ -701,24 +756,53 @@ document.querySelector(".picker").addEventListener("click", e => {
   const b = e.target.closest("button[data-q]"); if (!b) return;
   const k = b.dataset.q, d = parseFloat(b.dataset.d), before = qty[k] || 0;
   qty[k] = Math.max(0, Math.min(10, before + d)); render();
-  if (d > 0 && qty[k] > before) dropOnPlate(all[k], d);
+  if (qty[k] !== before) { live = true; syncBoil(true); }
 });
-/* a little label drops onto the plate and the plate takes the weight */
-const plate = document.getElementById("bigplate");
-function dropOnPlate(r, d){
-  if (reduce || !window.gsap) return;
-  const pr = plate.getBoundingClientRect(); if (pr.bottom < 0 || pr.top > innerHeight) return;
-  const el = document.createElement("span"); el.className = "drop";
-  el.textContent = `+ ${r[2] === "lb" ? (d === .5 ? "½ lb " : d + " lb ") : ""}${r[0].toLowerCase()}`;
-  plate.append(el);
-  const x = (Math.random() - .5) * pr.width * .4;
-  gsap.fromTo(el, {xPercent:-50, x, y:-120, rotate:(Math.random() - .5) * 30, opacity:0}, {y:pr.height * (.3 + Math.random() * .25), rotate:(Math.random() - .5) * 12, opacity:1, duration:.7, ease:"bounce.out"});
-  gsap.to(el, {opacity:0, scale:.8, duration:.4, delay:1.3, onComplete:() => el.remove()});
-  gsap.fromTo(plate, {scale:1}, {keyframes:[{scale:.97, duration:.12, delay:.45}, {scale:1, duration:.5, ease:"elastic.out(1,.4)"}]});
+/* the boil: every pick drops real pieces onto the pile; the sauce spreads with the size of the boil */
+const plate = document.getElementById("bigplate"), tbl = document.getElementById("tbl"), pileEl = document.getElementById("pile"), sauceEl = document.getElementById("sauce");
+/* symbol, pieces per step, size (% of table width) */
+const PIECE = {s0:["shrimp", 5, 17], s1:["shrimp2", 6, 16], s2:["crab", 2, 27], s3:["dcrab", 1, 27], s4:["mussel", 6, 12.5], s5:["clam", 5, 12.5], s6:["craw", 5, 16], s7:["lob", 1, 19],
+  d0:["corn", 2, 17], d1:["pot", 4, 12], d2:["kiel", 5, 9.5], d3:["nood", 1, 28], d4:[null, 0, 0]};
+const CAP = 34, pieces = {};
+let live = false, seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const countAll = () => Object.values(pieces).reduce((n, a) => n + a.length, 0);
+const addPiece = (k, delay, animate) => {
+  const [sym, , size] = PIECE[k], n = countAll(), a = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * .95;
+  const x = 50 + Math.cos(a) * rr * 32, lift = Math.min(9, n * .09) * (1 - rr), y = 58 + Math.sin(a) * rr * 16 - lift;
+  const el = document.createElement("div"); el.className = "pc";
+  el.style.cssText = `left:${x}%;top:${y}%;width:${size}%;z-index:${Math.round(y * 10) + n}`;
+  el.innerHTML = `<i class="sh"></i><svg viewBox="0 0 100 100" style="transform:scale(1,.66) rotate(${Math.round(rnd() * 360)}deg)"><use href="#p-${sym}"/></svg>`;
+  pileEl.append(el);
+  if (animate) {
+    const fall = Math.max(160, pileEl.clientHeight * .9);
+    el.animate([{transform:`translateY(${-fall}px) rotate(${(rnd() - .5) * 70}deg)`, opacity:0, easing:"cubic-bezier(.55,0,1,.45)"}, {opacity:1, offset:.08}, {transform:"translateY(0) rotate(0)", offset:.62, easing:"ease-out"}, {transform:"translateY(-8%) rotate(0)", offset:.8, easing:"ease-in"}, {transform:"translateY(0) rotate(0)"}], {duration:720, delay, fill:"backwards"});
+    el.firstChild.animate([{opacity:0, transform:"scale(.3)"}, {opacity:1, transform:"scale(1)", offset:.62}, {opacity:1, transform:"scale(1)"}], {duration:720, delay, fill:"backwards"});
+  }
+  return el;
+};
+const dropPiece = el => { if (reduce) return el.remove(); el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translateY(-60%) scale(.8)"}], {duration:260, easing:"ease-in"}).onfinish = () => el.remove(); };
+function syncBoil(animate){
+  let d = 0;
+  for (const k in PIECE) {
+    const [sym, per] = PIECE[k]; if (!sym) continue;
+    const step = k[0] === "s" ? .5 : 1, want = Math.min(CAP, Math.round((qty[k] || 0) / step * per)), arr = pieces[k] || (pieces[k] = []);
+    while (arr.length < want) { arr.push(addPiece(k, d, animate && !reduce)); d += 45; }
+    while (arr.length > want) dropPiece(arr.pop());
+  }
+  const n = countAll(), extra = qty.d4 || 0;
+  sauceEl.style.scale = n ? Math.min(1.12, .5 + Math.sqrt(n) / 13 + extra * .05) : 0;
+  sauceEl.classList.toggle("extra", extra > 0);
+  tbl.classList.toggle("hot", n > 0);
+  if (animate && !reduce && n && d && window.gsap) gsap.fromTo(tbl, {y:0}, {keyframes:[{y:4, duration:.1, delay:.42}, {y:0, duration:.5, ease:"elastic.out(1,.4)"}]});
 }
-document.getElementById("reset").onclick = () => { for (const k in qty) qty[k] = 0; render(); };
+/* the starter boil pours in the first time the table comes into view */
+if (reduce || !("IntersectionObserver" in window)) { live = true; } else {
+  new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { io.disconnect(); live = true; syncBoil(true); } }, {threshold:.35}).observe(plate);
+}
+document.getElementById("reset").onclick = () => { for (const k in qty) qty[k] = 0; render(); syncBoil(true); };
 /* start with something on the table: a pound of head-on shrimp, half a pound of snow crab, corn and potatoes */
-Object.assign(qty, {s0:1, s2:.5, d0:1, d1:1}); render();
+Object.assign(qty, {s0:1, s2:.5, d0:1, d1:1}); render(); if (live) syncBoil(false);
 
 /* ---------- feeding a crowd ---------- */
 {
