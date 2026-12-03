@@ -16,7 +16,7 @@
 /*
 VOICE   loud, warm, a little cheeky. A counter-service Cajun kitchen, not a fine-dining room.
 IDEA    the blue table. Every one of NOLA's own photos is shot from above on the same cobalt table, so the site is that table.
-PICTURE their real plates, cut round, scattered around a giant headline (after Family Style on Supahero). You can push them around.
+PICTURE their real plates, cropped tight to the food inside French Quarter arches (cream frame, hard navy shadow), scattered around a giant headline (after Family Style on Supahero). You can push them around.
 COLOUR  table cobalt #2453c4, plate white, ink navy #0f1c45, cayenne #d7301c only where you can order, gingham paper for specials.
 TYPE    Fraunces (soft, wonky, black) for the big words, Instrument Sans for everything you read.
 LAYOUT  table hero > $5 special on checked paper > menu with sliding tabs > build-a-boil on the table > take-home > two kitchens.
@@ -81,9 +81,12 @@ button{font:inherit;color:inherit}
 .ln>span{display:inline-block}
 .headline p{margin:clamp(18px,2.4vw,30px) auto 0;max-width:30em;font-size:clamp(16px,1.35vw,19px);line-height:1.45;color:rgba(255,255,255,.88);text-wrap:balance}
 .headline .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:26px;pointer-events:auto}
-.plate{position:absolute;left:0;top:0;z-index:2;border-radius:50%;cursor:grab;will-change:transform,opacity;contain:layout style;touch-action:none;user-select:none;-webkit-user-select:none}
-.plate img{width:100%;height:100%;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 2px 0 rgba(255,255,255,.35) inset}
-.plate::before{content:"";position:absolute;inset:-6% -10% -16% -2%;border-radius:50%;background:radial-gradient(closest-side,rgba(6,18,60,.5),rgba(6,18,60,.22) 62%,rgba(6,18,60,0));z-index:-1;transform:translate(6%,8%)}
+.plate{position:absolute;left:0;top:0;z-index:2;cursor:grab;will-change:transform,opacity;contain:layout style;touch-action:none;user-select:none;-webkit-user-select:none;
+  /* a French Quarter arch: cream frame, hard navy shadow so it reads on the cobalt */
+  padding:clamp(5px,1.1%,9px);background:#fff6e6;border-radius:50% 50% 14px 14px / 40% 40% 14px 14px;box-shadow:8px 10px 0 #0f1c45}
+.plate .ph{position:absolute;inset:clamp(5px,4.5%,9px);overflow:hidden;border-radius:50% 50% 9px 9px / 40% 40% 9px 9px;background:#e9c98f}
+.plate .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.42);pointer-events:none}
+.plate::after{content:"";position:absolute;inset:clamp(5px,4.5%,9px);border-radius:inherit;border-radius:50% 50% 9px 9px / 40% 40% 9px 9px;box-shadow:inset 0 0 0 2px rgba(240,182,60,.85);pointer-events:none}
 .plate.drag{cursor:grabbing}
 .plate .tag{position:absolute;left:50%;bottom:-12px;transform:translate(-50%,6px);padding:6px 12px;border-radius:99px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .25s,transform .35s var(--ease);pointer-events:none;box-shadow:0 6px 18px rgba(10,20,60,.25)}
 .plate:hover .tag{opacity:1;transform:translate(-50%,0)}
@@ -780,17 +783,18 @@ const plates = P.map(([n, k, hot], i) => {
   const img = new Image(); img.alt = ""; img.decoding = "async";
   img.src = `https://wsrv.nl/?url=d2s742iet3d3t1.cloudfront.net/${k}&w=520&h=520&fit=cover&a=attention&q=80&output=webp&we`;
   img.onerror = () => { img.src = `https://d2s742iet3d3t1.cloudfront.net/${k}`; };
-  el.append(img); el.insertAdjacentHTML("beforeend", `<span class="tag">${n}</span>`); wrap.append(el);
+  const ph = document.createElement("span"); ph.className = "ph"; ph.append(img); el.append(ph);
+  el.insertAdjacentHTML("beforeend", `<span class="tag">${n}</span>`); wrap.append(el);
   let steam = null;
   if (hot && !reduce) { steam = document.createElement("div"); steam.className = "steam"; steam.innerHTML = "<i></i><i></i><i></i>"; wrap.append(steam); }
-  return {el, steam, x:0, y:0, vx:0, vy:0, ox:0, oy:0, r:(i % 2 ? 1 : -1) * (8 + i * 7), vr:0, size:0, intro:still ? 1 : 0, drag:false, d:.6 + (i % 3) * .2};
+  return {el, steam, x:0, y:0, vx:0, vy:0, ox:0, oy:0, r:(i % 2 ? 1 : -1) * (3 + (i % 3) * 3), vr:0, size:0, intro:still ? 1 : 0, drag:false, d:.6 + (i % 3) * .2};
 });
 function place(){
   W = hero.clientWidth; H = hero.clientHeight;
   const phone = W < 700, L = phone ? PHONE : DESK, s = Math.min(W, H * 1.25);
   layout = plates.map((p, i) => {
     const l = L[i]; p.el.style.display = l ? "" : "none"; if (!l) return null;
-    p.size = Math.round(l[2] * s); p.el.style.width = p.el.style.height = p.size + "px";
+    p.size = Math.round(l[2] * s * (phone ? .9 : .76)); p.el.style.width = p.size + "px"; p.el.style.height = Math.round(p.size * 1.25) + "px";
     return {x:l[0] * W - p.size / 2, y:Math.max(phone ? 66 : 78, l[1] * H - p.size / 2)};   /* never under the top bar */
   });
 }
@@ -827,13 +831,13 @@ function frame(now){
       if (x < m || x > W - p.size - m) { p.vx *= -.6; p.ox = Math.min(W - p.size - m, Math.max(m, x)) - base.x; }
       if (y < m || y > H - p.size - m) { p.vy *= -.6; p.oy = Math.min(H - p.size - m, Math.max(m, y)) - base.y; }
     }
-    p.r += p.vr + (reduce ? 0 : .02 * (i % 2 ? 1 : -1)); p.vr *= .9;
+    p.r += p.vr; p.vr *= .9; if (!p.drag) p.r += ((i % 2 ? 1 : -1) * (3 + (i % 3) * 3) - p.r) * .04;   /* settle back to its lean */
     const cx = base.x + p.size / 2 - W / 2, cy = base.y + p.size / 2 - H / 2;
     const out = 1 + sy * 1.1;                                           /* scrolling slides the plates off the table */
     const px = reduce ? 0 : -mx * 28 * p.d, py = reduce ? 0 : -my * 20 * p.d;
     const ix = (1 - p.intro) * cx * 1.6, iy = (1 - p.intro) * cy * 1.6;
     const x = base.x + p.ox + px + cx * (out - 1) + ix, y = base.y + p.oy + py + cy * (out - 1) + iy;
-    p.el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${p.r + (1 - p.intro) * 140}deg) scale(${.7 + .3 * p.intro})`;
+    p.el.style.transform = `translate3d(${x}px,${y}px,0) rotate(${p.r + (1 - p.intro) * 24 * (i % 2 ? 1 : -1)}deg) scale(${.6 + .4 * p.intro})`;
     p.el.style.opacity = p.intro;
     if (p.steam) { p.steam.style.display = p.el.style.display; p.steam.style.transform = `translate3d(${x + p.size / 2}px,${y + p.size * .45}px,0)`; p.steam.style.opacity = p.intro * (1 - sy); }
   });
